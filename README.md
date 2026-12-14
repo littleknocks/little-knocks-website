@@ -40,3 +40,5 @@ Cloudflare builds and deploys every push to `main`. Build command `npm run build
 - Connect the forms (trade enquiry, careers).
 - Replace every `[placeholder]` and "Photo to come" slot.
 - Add redirects from the old WordPress addresses in `public/_redirects`.
+- In Acuity (Intake Form Questions), point the Terms and Conditions link at https://www.littleknocks.com.au/terms-and-conditions/ in place of the OneDrive PDF.
+- Restore any Acuity notes Summer wants back (originals in `docs/acuity-original-text.md`).
