@@ -4,7 +4,9 @@ interface Props {
   variant?: 'home' | 'page';
   current?: string;
   label?: string;
-  title: string;
+  title?: string;
+  /** Show the full logo as the headline (home page). */
+  logo?: boolean;
   /** Second, grey half of a two-tone headline. */
   tone?: string;
   text?: string;
@@ -13,8 +15,7 @@ interface Props {
   /** Describes the photo or video still to be shot. */
   note?: string;
 }
-const { variant = 'page', current, label, title, tone, text, photo, note } = Astro.props;
-const Tag = variant === 'home' ? 'h1' : 'h1';
+const { variant = 'page', current, label, title, tone, text, photo, note, logo = false } = Astro.props;
 ---
 <section class:list={['hero', `hero--${variant}`, 'frame', 'on-dark']}>
   {photo === 'workshop' && (
@@ -24,7 +25,11 @@ const Tag = variant === 'home' ? 'h1' : 'h1';
   <Header current={current} />
   <div class="hero__body">
     {label && <span class="label muted">{label}</span>}
-    <Tag class={variant === 'home' ? 'display-xl' : 'display'}>{title}{tone && <><br /><span class="tone">{tone}</span></>}</Tag>
+    {logo ? (
+      <h1 class="hero__logo"><img src="/images/logo-lockup-reversed.png" srcset="/images/logo-lockup-reversed-640.png 640w, /images/logo-lockup-reversed.png 1400w" sizes="(max-width: 760px) 80vw, 640px" alt="Little Knocks Accident Repair Centre" width="1400" height="423" fetchpriority="high" /></h1>
+    ) : (
+      <h1 class={variant === 'home' ? 'display-xl' : 'display'}>{title}{tone && <><br /><span class="tone">{tone}</span></>}</h1>
+    )}
     {text && <p class="lead">{text}</p>}
     <slot />
   </div>
