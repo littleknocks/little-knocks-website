@@ -45,8 +45,8 @@ const notes = [
     </div>
   </section>
 
-  <section id="book" class="frame" style="border: 1px solid var(--line); padding-block: 80px; scroll-margin-top: 16px">
-    <div class="wrap stack" style="gap: 40px; padding-inline: max(48px, var(--gutter))">
+  <section id="book" class="frame book">
+    <div class="wrap stack book__inner">
       <div class="stack" style="gap: 16px; align-items: flex-start">
         <span class="chip-step label"><span>Step 02</span><span>Book</span></span>
         <h2 class="h2">Choose a time</h2>
@@ -79,6 +79,8 @@ const notes = [
 </Base>
 
 <style>
+  .book { border: 1px solid var(--line); padding-block: 80px; scroll-margin-top: 16px; }
+  .book__inner { gap: 40px; padding-inline: 48px; }
   .appts { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
   .appts legend { padding: 0 0 12px; font-size: 15px; font-weight: 500; }
   .appt { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); cursor: pointer; }
@@ -90,6 +92,13 @@ const notes = [
   .appt .muted { font-size: 15px; line-height: 1.5; }
   .acuity { border-top: 1px solid var(--line); padding-top: 8px; }
   .acuity iframe { display: block; width: 100%; min-height: 640px; border: 0; }
+  @media (max-width: 760px) {
+    .book { padding-block: 40px 32px; }
+    .book__inner { gap: 28px; padding-inline: 16px; }
+    /* Let the calendar use the full width of the frame; Acuity adds its own side padding. */
+    .acuity { margin-inline: -16px; }
+    .book__inner > p { padding-inline: 0; }
+  }
 </style>
 
 <script is:inline src="https://embed.acuityscheduling.com/js/embed.js"></script>
