@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Steps from '../../components/Steps.astro';
+import Faq from '../../components/Faq.astro';
+import Closing from '../../components/Closing.astro';
+
+const included = [
+  { t: 'Panel beating', d: 'Accident and collision damage repaired back to shape, from a single panel to structural work.' },
+  { t: 'Bumpers', d: "Scuffed, cracked or pushed-in bumpers repaired where we can, and replaced where we can't." },
+  { t: 'Paint and refinishing', d: "Colour matched and sprayed in our booth, then blended so the repair can't be picked." },
+  { t: 'Scratches and scuffs', d: 'Car park scrapes, keyed paint and kerb marks on bodywork.' },
+  { t: 'Parts', d: "We source OEM parts, covered by the manufacturer's warranty." },
+];
+const steps = [
+  { word: 'Book', title: 'Book an inspection', text: "Check we're the right fit, then choose a time online." },
+  { word: 'Quote', title: 'Get a written quote', text: 'We inspect the car in person and quote the full repair, valid for 30 days.' },
+  { word: 'Repair', title: 'Drop off and repair', text: 'Bring the car in on the agreed day. If anything changes, we tell you first.' },
+  { word: 'Pick up', title: 'Pick up', text: "We'll let you know when it's ready. Please collect within 2 business days." },
+];
+const faq = [
+  { q: 'Will the new paint match the rest of the car?', a: '[Answer from the office, for example how colour is matched and blended]' },
+  { q: 'How long will my repair take?', a: '[Answer from the office]' },
+  { q: 'Is the repair guaranteed?', a: "Yes. Our workmanship has a lifetime guarantee, and new parts carry the manufacturer's warranty. The guarantee doesn't cover new accidents, misuse or normal wear and tear." },
+  { q: 'Do I need to leave my car with you for the quote?', a: '[Answer from the office]' },
+];
+---
+<Base title="Smash repairs and refinishing" current="/services/" headerInHero description="Panel beating, bumpers, paint and refinishing on all makes, privately or through your insurer.">
+  <PageHero current="/services/" photo="workshop" label="Smash repairs and refinishing" title="Panels, bumpers and paint," tone="done right." text="From a scuffed bumper to major collision damage, on all makes and models, privately or through your insurer." />
+
+  <section class="wrap section" style="padding-top: 128px">
+    <div class="split">
+      <div class="split__intro">
+        <span class="label muted">What we do</span>
+        <h2 class="h2">Everything between the damage and the drive home.</h2>
+        <p class="muted">Every repair is done in our workshop and backed by a lifetime workmanship guarantee.</p>
+      </div>
+      <div class="split__body rows">
+        {included.map((r) => <div class="row"><h3 class="h3">{r.t}</h3><p>{r.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section section--tight-top" style="padding-bottom: 128px">
+    <div class="split" style="align-items: center">
+      <div class="split__body" style="order: 0"><div class="ph ph--wide">Photo to come: dent on a door under a light board</div></div>
+      <div class="split__intro">
+        <span class="label muted">Small dents</span>
+        <h2 class="h2">Paintless dent repair</h2>
+        <p class="muted">When the paint isn't broken, small dents can often be pushed back out from behind the panel, with no filler and no repaint. It keeps your factory paint and is usually quicker.</p>
+        <a class="link body-sm" href="/services/hail/">How paintless dent repair works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band frame on-dark">
+    <div class="wrap stack" style="gap: 48px">
+      <div class="head-row">
+        <h2 class="display">Specialist repairs</h2>
+        <p class="tone">Some repairs need their own approach. Each has its own page with what to expect.</p>
+      </div>
+      <div class="cards cards--swipe" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))">
+        <ServiceCard wide href="/services/insurance/" chip="Insurance" title="It's your car." tone="You choose who repairs it." />
+        <ServiceCard wide href="/services/hail/" chip="Hail" title="Hail damage out," tone="original paint kept." />
+        <ServiceCard wide href="/services/ev/" chip="EV repairs" title="Electric vehicles," tone="repaired by trained hands." />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section stack" style="gap: 48px; padding-top: 128px; padding-bottom: 64px">
+    <h2 class="h2">How a repair works</h2>
+    <Steps items={steps} four />
+  </section>
+
+  <section class="wrap" style="padding-bottom: 64px">
+    <div class="head-row" style="align-items: center; padding-block: 28px; border-block: 1px solid var(--line)">
+      <p style="font-size: 20px; line-height: 1.45; font-weight: 500">Not sure if we take on your kind of job?</p>
+      <a class="link body-sm" href="/book-a-quote/">See what to check before you book</a>
+    </div>
+  </section>
+
+  <Faq title="Repair questions" intro="What people ask most before booking a smash repair." items={faq} />
+  <Closing />
+</Base>

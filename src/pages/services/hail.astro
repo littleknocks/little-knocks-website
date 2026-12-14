@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Steps from '../../components/Steps.astro';
+import Faq from '../../components/Faq.astro';
+import Closing from '../../components/Closing.astro';
+import Icon from '../../components/Icon.astro';
+
+const pdr = [
+  { t: 'Read every dent', d: "A light board shows the shape of each dent, including the ones you can't see in daylight." },
+  { t: 'Work it out from behind', d: 'Specialist tools reach behind the panel and push the metal back, a little at a time.' },
+  { t: 'Check under the light', d: 'Each panel is checked again under the light board until the surface reads flat.' },
+  { t: "When it isn't the right fit", d: "Cracked or chipped paint, sharp creases and dents on panel edges need conventional repair and refinishing. We'll tell you which panels need which." },
+];
+const assessment = [
+  { t: 'Every panel checked', d: 'Roof, bonnet, boot and sides, under the light, panel by panel.' },
+  { t: 'The right method per panel', d: "Paintless where it works, conventional repair where it doesn't." },
+  { t: 'A quote for your insurer', d: "Itemised and ready to send for approval if you're claiming." },
+  { t: 'A realistic timeline', d: 'How long the repair will take, so you can plan around it.' },
+];
+const steps = [
+  { word: 'Book', title: 'Book a hail assessment', text: 'Choose the hail assessment, not a standard quote, when you book online.' },
+  { word: 'Assess', title: 'Assessment and quote', text: 'We check every panel and give you an itemised written quote.' },
+  { word: 'Approve', title: 'Insurer approval', text: "If you're claiming, we send the quote to your insurer.", link: { href: '/services/insurance/', label: 'How insurance repairs work' } },
+  { word: 'Repair', title: 'Repair and pick up', text: 'Drop the car in on the agreed day and collect it within 2 business days of our call.' },
+];
+const faq = [
+  { q: 'Is hail damage covered by insurance?', a: "It depends on your policy. Comprehensive policies usually cover hail; check yours or ask your insurer. If you're claiming, tell them you'd like Little Knocks to assess the car." },
+  { q: 'Can I keep driving the car until the repair?', a: '[Answer from the office]' },
+  { q: 'How long does a hail repair take?', a: '[Answer from the office]' },
+  { q: "Why can't I just book a standard quote?", a: "A standard quote slot isn't long enough to check a hail-damaged car properly. Booking the hail assessment means we have the time to get the quote right the first time." },
+];
+---
+<Base title="Hail repairs" current="/services/" headerInHero description="Most hail dents can be repaired without repainting, using paintless dent repair. It starts with a hail assessment.">
+  <PageHero current="/services/" label="Hail repairs" title="Hail damage out," tone="original paint kept." text="Most hail dents can be repaired without repainting, using paintless dent repair. It starts with a hail assessment." note="Photo to come: light board across a hail-damaged roof" />
+
+  <section class="wrap section" style="padding-top: 128px">
+    <div class="split">
+      <div class="split__intro">
+        <span class="label muted">Paintless dent repair</span>
+        <h2 class="h2">How hail dents come out without paint.</h2>
+        <p class="muted">Paintless dent repair reshapes the metal from behind the panel. With no filler and no respray, your factory finish stays as it was.</p>
+      </div>
+      <div class="split__body rows">
+        {pdr.map((r) => <div class="row"><h3 class="h3">{r.t}</h3><p>{r.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band frame on-dark">
+    <div class="wrap split">
+      <div class="split__intro" style="gap: 20px">
+        <span class="label muted">The hail assessment</span>
+        <h2 class="display">Start here. <span class="tone">It takes longer, for good reason.</span></h2>
+        <p class="tone">Hail damage is spread across the whole car, so the assessment is a longer appointment than a standard quote: [length]. Choose it when you book.</p>
+        <a class="btn btn--primary btn--lg" href="/book-a-quote/" data-hide-bookbar style="margin-top: 8px">Book a hail assessment <Icon name="arrow" /></a>
+      </div>
+      <div class="split__body points" style="align-content: start; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
+        {assessment.map((n) => <div class="point"><h3 class="h3">{n.t}</h3><p>{n.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section stack" style="gap: 48px; padding-top: 128px; padding-bottom: 64px">
+    <h2 class="h2">How a hail repair works</h2>
+    <Steps items={steps} four />
+  </section>
+
+  <Faq title="Hail questions" intro="What people ask most after a hail storm." items={faq} cta={{ label: 'Book a hail assessment', style: 'outline' }} />
+  <Closing title="Caught in the storm?" cta="Book a hail assessment" />
+</Base>

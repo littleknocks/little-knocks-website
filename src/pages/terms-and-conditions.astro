@@ -1,0 +1,116 @@
+---
+import Legal from '../layouts/Legal.astro';
+const sections = [
+  { id: 't1', label: '1. Definitions' }, { id: 't2', label: '2. Bookings and appointments' }, { id: 't3', label: '3. Cancellations' },
+  { id: 't4', label: '4. No-shows' }, { id: 't5', label: '5. Standard terms' }, { id: 't6', label: '6. Privacy' },
+  { id: 't7', label: '7. Governing law' }, { id: 't8', label: '8. Acceptance' },
+];
+---
+<Legal title="Terms and Conditions" updated="[date]" sections={sections}>
+  <aside class="summary">
+    <span class="label muted">The short version</span>
+    <ul>
+      <li>Cancel at least 2 business days ahead. The next free slot is usually 4–5 weeks away.</li>
+      <li>Miss an appointment without telling us, and we can't take future bookings from you.</li>
+      <li>Quotes are valid for 30 days, and our workmanship is guaranteed for life.</li>
+    </ul>
+    <span class="body-sm muted">This summary doesn't replace the terms below.</span>
+  </aside>
+
+  <p>Welcome to Little Knocks Accident Repair Centre in Brendale. By booking an appointment, obtaining our services, or otherwise engaging with our team, you agree to abide by the following Terms and Conditions. Please read them carefully before making a booking.</p>
+
+  <h2 id="t1">1. Definitions</h2>
+  <ul>
+    <li><strong>"We", "us", "our"</strong> refers to Little Knocks Accident Repair Centre and its staff, agents and authorised representatives.</li>
+    <li><strong>"You", "your", "customer"</strong> refers to any individual or entity booking or receiving services from Little Knocks Accident Repair Centre.</li>
+    <li><strong>"Booking"</strong> means any reservation for accident repair services made with us, whether online, by phone or in person.</li>
+    <li><strong>"No-show"</strong> means failing to attend a scheduled booking without giving prior notice of cancellation.</li>
+  </ul>
+
+  <h2 id="t2">2. Bookings and appointments</h2>
+  <ul>
+    <li>All repair work must be booked in advance. Bookings can be made by phone, online, or in person at our Brendale location.</li>
+    <li>On booking, you'll receive a confirmation with your appointment date, estimated repair time and any preparatory instructions.</li>
+    <li>By booking with us, you confirm that you have read, understood and agreed to these Terms and Conditions.</li>
+  </ul>
+
+  <h2 id="t3">3. Cancellations and rescheduling</h2>
+  <ul>
+    <li>If you wish to cancel, you must notify us at least 2 business days before your scheduled appointment.</li>
+    <li>If you cancel, you'll need to rebook at our next available slot, typically 4–5 weeks from the cancellation date. Availability may vary depending on demand and workshop scheduling.</li>
+    <li>Repeated cancellations may result in refusal of future bookings at our discretion.</li>
+    <li>If you need to reschedule, contact us as early as possible so we can accommodate your request.</li>
+  </ul>
+
+  <h2 id="t4">4. No-show policy</h2>
+  <ul>
+    <li>If you fail to attend your scheduled appointment without notice, you'll be prohibited from making future bookings with Little Knocks Accident Repair Centre.</li>
+    <li>We reserve the right to refuse service or cancel future bookings for customers who have previously been no-shows.</li>
+    <li>This policy respects our technicians' time and ensures fair access to our services for all customers.</li>
+  </ul>
+
+  <h2 id="t5">5. Standard terms</h2>
+  <h3>5.1 Estimates and quotes</h3>
+  <ul>
+    <li>All quotes are valid for 30 days, except for part and sublet prices, which may change at any time due to factors beyond our control.</li>
+    <li>Quotes are based on information you provide and a preliminary inspection. Final pricing is subject to a full assessment and may change if additional damage or repair requirements are found.</li>
+    <li>You'll be notified of any change in scope or price before further work is undertaken.</li>
+  </ul>
+  <h3>5.2 Payment terms</h3>
+  <ul>
+    <li>Full payment is required on completion of repair work, unless other arrangements have been made in writing before work starts.</li>
+    <li>We accept cash, EFTPOS, credit card and direct bank transfer.</li>
+    <li>Vehicles will not be released until payment has been received in full.</li>
+  </ul>
+  <h3>5.3 Insurance claims</h3>
+  <ul>
+    <li>If your repairs are covered by insurance, you're responsible for providing all necessary information and documentation in a timely manner.</li>
+    <li>You're responsible for any excess or other charges not covered by your insurer.</li>
+    <li>We're not responsible for delays caused by insurers or third parties.</li>
+    <li>We reserve the right to seek reimbursement if payment is not received from your insurer.</li>
+  </ul>
+  <h3>5.4 Collection and storage of vehicles</h3>
+  <ul>
+    <li>You're expected to collect your vehicle within 2 business days of being told repairs are complete.</li>
+    <li>Vehicles not collected within this time may incur a daily storage fee.</li>
+    <li>If a vehicle remains uncollected for 30 days, we reserve the right to take further action as permitted by the Disposal of Uncollected Goods Act 1967. This may include disposal of the vehicle, storage fees, or towing to a holding facility, with all associated costs payable by you.</li>
+  </ul>
+  <h3>5.5 Parts and warranties</h3>
+  <ul>
+    <li>All new parts fitted are covered by the manufacturer's warranty where applicable.</li>
+    <li>Our workmanship has a lifetime guarantee unless otherwise stated verbally or in writing between you and the repairer.</li>
+    <li>The warranty does not cover damage from accidents, misuse, neglect, or normal wear and tear after repairs are completed.</li>
+  </ul>
+  <h3>5.6 Liability</h3>
+  <ul>
+    <li>We take all reasonable care when working on your vehicle but are not responsible for pre-existing damage or faults unrelated to our repair work.</li>
+    <li>We are not liable for the loss of, or damage to, personal belongings left in your vehicle. Please remove valuables before drop-off.</li>
+    <li>Except as required by law, our liability is limited to the cost of the repair work provided.</li>
+  </ul>
+  <h3>5.7 Customer responsibilities</h3>
+  <ul>
+    <li>You're responsible for making sure your vehicle is adequately insured while on our premises.</li>
+    <li>You must provide accurate and complete information about your vehicle and any incident or damage.</li>
+    <li>You agree to collect your vehicle promptly after repairs are complete and settle all outstanding payments as required.</li>
+  </ul>
+  <h3>5.8 Changes to terms</h3>
+  <ul>
+    <li>We reserve the right to update or modify these Terms and Conditions at any time. Updated terms will be posted on our website or made available on request.</li>
+    <li>Continued use of our services after changes constitutes acceptance of the revised terms.</li>
+  </ul>
+
+  <h2 id="t6">6. Privacy</h2>
+  <ul>
+    <li>Your personal information is collected and used in line with our <a class="link" href="/privacy-policy/">Privacy Policy</a>.</li>
+    <li>We take reasonable steps to protect your information and will not share it with third parties except as required to provide our services or by law.</li>
+  </ul>
+
+  <h2 id="t7">7. Governing law</h2>
+  <ul>
+    <li>These Terms and Conditions are governed by the laws of Queensland, Australia.</li>
+    <li>Any disputes will be subject to the exclusive jurisdiction of the courts of Queensland.</li>
+  </ul>
+
+  <h2 id="t8">8. Acceptance of terms</h2>
+  <p>By booking with Little Knocks Accident Repair Centre, you acknowledge that you have read, understood and agree to be bound by these Terms and Conditions, including our cancellation and no-show policies. If you have any questions, please contact our office before booking.</p>
+</Legal>

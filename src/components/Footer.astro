@@ -1,0 +1,33 @@
+---
+import { business, bookHref } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer on-dark" data-hide-bookbar>
+  <div class="footer__cols">
+    <div class="footer__brand">
+      <img src="/images/logo-reversed.png" alt="Little Knocks Accident Repair Centre" width="248" height="78" />
+      <a class="btn btn--on-dark" href={bookHref}>Book a quote</a>
+      <span class="footer__muted">Repair in progress? <a href="/find-us/#existing">Check in here</a></span>
+    </div>
+    <div>
+      <span class="label">Find us</span>
+      <p>{business.address[0]}<br />{business.address[1]}</p>
+    </div>
+    <div>
+      <span class="label">Hours</span>
+      <p>{business.hours[0]}<br />{business.hours[1]}</p>
+    </div>
+    <div class="footer__more">
+      <span class="label">More</span>
+      <ul class="footer__links">
+        <li><a href="/terms-and-conditions/">Terms and Conditions</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href={business.facebook}>Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__base">
+    <span>© {year} {business.name}</span>
+    <span>Design by Anthony Lazaro</span>
+  </div>
+</footer>

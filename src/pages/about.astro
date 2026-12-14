@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Closing from '../components/Closing.astro';
+
+const values = [
+  { t: '[Value one]', d: '[What it means in the workshop, in one sentence]' },
+  { t: '[Value two]', d: '[What it means for customers, in one sentence]' },
+  { t: '[Value three]', d: '[What it means for the team, in one sentence]' },
+  { t: '[Value four]', d: '[One sentence]' },
+];
+const team = [
+  ['Summer', 'Office'], ['[Name]', 'Panel beater'], ['[Name]', 'Panel beater'], ['[Name]', 'Paint sprayer'],
+  ['[Name]', 'Paint sprayer'], ['[Name]', 'Apprentice'], ['[Name]', '[Role]'], ['[Name]', '[Role]'],
+];
+const workshop = [
+  { n: '[Size]', d: 'of workshop floor' },
+  { n: '[Booths]', d: '[Booth and equipment detail]' },
+  { n: '[Month] 2027', d: 'opening at [new address]' },
+];
+const awards = [
+  { t: '[Award name] 2025', d: '[What it recognises]', link: true },
+  { t: 'City & Guilds qualified', d: "Scott's paint spraying qualifications, earned alongside his VW Audi apprenticeship." },
+  { t: 'Lifetime workmanship guarantee', d: 'On every repair we do.' },
+  { t: '[Manufacturer approvals]', d: '[Only if they come with the dealership contract]' },
+];
+---
+<Base title="About" current="/about/" headerInHero description="Little Knocks started in 2021 with two people and a high standard. The team has grown since. The standard hasn't changed.">
+  <PageHero current="/about/" label="About Little Knocks" title="Founded on one idea:" tone="do it properly." text="Little Knocks started in 2021 with two people and a high standard. The team has grown since. The standard hasn't changed." note="Photo to come: the whole crew outside the new workshop" />
+
+  <section class="wrap section" style="padding-top: 128px">
+    <div class="split">
+      <div class="split__intro" style="gap: 20px">
+        <span class="label muted">Our story, since 2021</span>
+        <h2 class="h2">From two people <span class="tone">to a full workshop.</span></h2>
+        <p class="muted">Scott started his career in 1989 as an apprentice paint sprayer at VW Audi in the UK, studying for his City &amp; Guilds qualifications in North London. Since then he's painted everything from classic Beetles and vintage Lambrettas to supercars and aircraft.</p>
+        <p class="muted">In 2021 he and Sarah opened Little Knocks in Brendale to give North Brisbane honest advice, good service and repairs done properly. [Sarah's part of the story]</p>
+      </div>
+      <div class="split__body" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+        <figure class="stack" style="gap: 12px"><div class="ph ph--portrait">Black and white portrait: Scott</div><figcaption class="stack" style="gap: 4px"><strong style="font-weight: 600">Scott</strong><span class="label muted">Co-founder, paint</span></figcaption></figure>
+        <figure class="stack" style="gap: 12px"><div class="ph ph--portrait">Black and white portrait: Sarah</div><figcaption class="stack" style="gap: 4px"><strong style="font-weight: 600">Sarah</strong><span class="label muted">Co-founder, [role]</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section section--tight-top" style="padding-bottom: 128px">
+    <div class="split">
+      <div class="split__intro" style="gap: 20px">
+        <span class="label muted">Mission and values</span>
+        <p style="font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em">[Sarah's mission statement, in one or two sentences]</p>
+      </div>
+      <div class="split__body rows">
+        {values.map((r) => <div class="row"><h3 class="h3">{r.t}</h3><p>{r.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap stack" style="gap: 40px; padding-bottom: 128px">
+    <div class="head-row">
+      <h2 class="h2">The team</h2>
+      <a class="link body-sm" href="/careers/">We're hiring</a>
+    </div>
+    <div class="team">
+      {team.map(([n, r]) => <div class="stack" style="gap: 10px"><div class="ph ph--portrait"></div><strong style="font-weight: 600">{n}</strong><span class="label muted">{r}</span></div>)}
+    </div>
+  </section>
+
+  <section class="photo-band frame on-dark" style="min-height: 600px">
+    <div class="photo-band__shade"></div>
+    <span class="hero__note" style="top: 20px; bottom: auto">Photo to come: inside the new workshop</span>
+    <div class="wrap stack" style="gap: 32px">
+      <div class="stack" style="gap: 12px; max-width: 620px">
+        <span class="label muted">The workshop</span>
+        <h2 class="h2">A new home, <span class="tone">built for the work.</span></h2>
+      </div>
+      <div class="points">
+        {workshop.map((w) => <div class="point" style="border-top-color: rgba(255,255,255,0.3)"><span style="font-size: 28px; font-weight: 500; letter-spacing: -0.015em">{w.n}</span><p class="tone body-sm">{w.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top: 128px">
+    <div class="split">
+      <div class="split__intro" style="gap: 24px">
+        <h2 class="h2">Awards and qualifications</h2>
+        <div class="award" role="img" aria-label="Winner, award name 2025">
+          <svg width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M18 42C6 36 2 22 8 4" /><path d="M7 10c-3-1-5-3-5-6 3 0 5 2 5 6zM5 18c-3 0-5-2-5-5 3 0 5 2 5 5zM5 26c-3 1-5-1-6-4 3-1 5 1 6 4zM8 34c-3 1-5 0-6-3 3-1 5 0 6 3z" /></svg>
+          <span class="stack label" style="gap: 4px"><span>Winner</span><span class="muted">[Award name] 2025</span></span>
+          <svg width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="transform: scaleX(-1)"><path d="M18 42C6 36 2 22 8 4" /><path d="M7 10c-3-1-5-3-5-6 3 0 5 2 5 6zM5 18c-3 0-5-2-5-5 3 0 5 2 5 5zM5 26c-3 1-5-1-6-4 3-1 5 1 6 4zM8 34c-3 1-5 0-6-3 3-1 5 0 6 3z" /></svg>
+        </div>
+      </div>
+      <div class="split__body rows">
+        {awards.map((r) => <div class="row"><h3 class="h3">{r.t}</h3><p>{r.d}{r.link && <> <a class="link" href="#">View certificate</a></>}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <Closing />
+</Base>
+
+<style>
+  .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px; }
+  .award { display: flex; align-items: center; gap: 14px; }
+  @media (max-width: 760px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } }
+</style>

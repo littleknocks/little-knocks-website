@@ -1,0 +1,9 @@
+---
+import { status } from '../data/site';
+---
+<div class="status" role="status">
+  <span class="status__dot" aria-hidden="true"></span>
+  <span class="status__main">{status.main}</span>
+  {status.extra && <span class="status__rule" aria-hidden="true"></span>}
+  {status.extra && <span class="muted status__extra">{status.extra}</span>}
+</div>

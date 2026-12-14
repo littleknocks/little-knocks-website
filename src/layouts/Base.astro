@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import StatusBar from '../components/StatusBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { bookHref } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+  /** The page's hero draws the header inside its frame. */
+  headerInHero?: boolean;
+  /** Sticky Book a quote bar on phones. Off on Book a quote itself. */
+  bookbar?: boolean;
+}
+const { title, description = 'Accident repairs from our Brendale workshop in North Brisbane, backed by a lifetime workmanship guarantee.', current, headerInHero = false, bookbar = true } = Astro.props;
+const fullTitle = title === 'Home' ? 'Little Knocks Accident Repair Centre' : `${title} | Little Knocks`;
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <!-- Preview site: keep it out of search engines. Remove at launch. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1e2a5c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class:list={{ 'has-bookbar': bookbar }}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="preview-banner">Work-in-progress preview. Forms and the booking calendar don't send anything yet.</div>
+    <StatusBar />
+    {!headerInHero && <Header current={current} />}
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    {bookbar && (
+      <div class="bookbar" data-bookbar>
+        <a class="btn btn--primary btn--lg" href={bookHref}>Book a quote <Icon name="arrow" /></a>
+      </div>
+    )}
+    <script>
+      // Hide the phone book bar while another Book a quote button or the footer is on screen.
+      const bar = document.querySelector('[data-bookbar]');
+      const targets = document.querySelectorAll('[data-hide-bookbar]');
+      if (bar && targets.length && 'IntersectionObserver' in window) {
+        const visible = new Set<Element>();
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+          bar.classList.toggle('is-hidden', visible.size > 0);
+        });
+        targets.forEach((t) => io.observe(t));
+      }
+    </script>
+  </body>
+</html>

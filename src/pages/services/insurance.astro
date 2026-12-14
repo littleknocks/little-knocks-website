@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Steps from '../../components/Steps.astro';
+import Faq from '../../components/Faq.astro';
+import Closing from '../../components/Closing.astro';
+
+const included = [
+  { t: 'Your choice of repairer', d: 'If your policy gives you choice of repairer, you can ask your insurer to send the job to us.' },
+  { t: 'Dealing with your insurer', d: 'We send the assessment, quote and photos to your insurer and follow up on approvals.' },
+  { t: 'Assessment and quote', d: 'We inspect the car in person and quote the full repair, not just the damage you can see.' },
+  { t: 'Your excess', d: "You pay any excess and anything your insurer doesn't cover when you collect the car." },
+];
+const notFault = [
+  { t: 'Quick turnaround', d: "We arrange the replacement so you're back on the road quickly." },
+  { t: 'Delivered where suits you', d: 'Dropped off and collected from a location that works for you.' },
+  { t: 'No extra cover needed', d: "You don't need not-at-fault hire cover on your own policy." },
+];
+const steps = [
+  { word: 'Claim', title: 'Lodge your claim', text: "Tell your insurer you'd like Little Knocks to repair the car, and note your claim number." },
+  { word: 'Book', title: 'Book an inspection', text: 'Choose a time online and bring the car in, with your claim number.' },
+  { word: 'Approve', title: 'We get it approved', text: "We send the quote to your insurer and let you know when it's approved." },
+  { word: 'Repair', title: 'Repair and pick up', text: "We repair the car, you pay any excess, and it's backed by our lifetime workmanship guarantee." },
+];
+const faq = [
+  { q: 'Can I choose my own repairer?', a: "In most cases, yes. Your policy will say whether you have choice of repairer. If it does, tell your insurer you'd like Little Knocks, then book an inspection." },
+  { q: 'What do I need to bring?', a: '[Answer from the office]' },
+  { q: 'Will you talk to my insurer for me?', a: '[Answer from the office]' },
+  { q: 'How long does an insurance claim take?', a: '[Answer from the office]' },
+];
+---
+<Base title="Insurance repairs" current="/services/" headerInHero description="Claiming on insurance doesn't mean using your insurer's repairer. We handle the paperwork and the conversations.">
+  <PageHero current="/services/" label="Insurance repairs" title="It's your car." tone="You choose who repairs it." text="Claiming on insurance doesn't mean using your insurer's repairer. We handle the paperwork and the conversations, so you don't have to." note="Photo to come: assessing damage with a customer" />
+
+  <section class="wrap section" style="padding-top: 128px">
+    <div class="split">
+      <div class="split__intro">
+        <span class="label muted">What's included</span>
+        <h2 class="h2">We deal with your insurer for you.</h2>
+        <p class="muted">Insurance claims can be confusing and stressful. We've spent years working with insurers and know how to keep a claim moving.</p>
+      </div>
+      <div class="split__body rows">
+        {included.map((r) => <div class="row"><h3 class="h3">{r.t}</h3><p>{r.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band frame on-dark">
+    <div class="wrap stack" style="gap: 56px">
+      <div class="head-row">
+        <h2 class="display" style="max-width: 720px">Not your fault?<br /><span class="tone">You may not be without a car.</span></h2>
+        <p class="tone" style="max-width: 400px">If another driver caused the accident and more than one vehicle was involved, you may be entitled to a replacement vehicle while yours is repaired.</p>
+      </div>
+      <div class="points">
+        {notFault.map((n) => <div class="point"><h3 class="h3">{n.t}</h3><p>{n.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section stack" style="gap: 48px; padding-top: 128px">
+    <h2 class="h2">How an insurance repair works</h2>
+    <Steps items={steps} four />
+  </section>
+
+  <section class="wrap" style="padding-bottom: 96px">
+    <div class="split" style="padding-block: 40px; border-block: 1px solid var(--line)">
+      <span class="split__intro label muted" style="padding-top: 6px">Insurers we don't work with</span>
+      <div class="split__body stack" style="gap: 10px">
+        <p style="font-size: 22px; line-height: 1.4; font-weight: 500">Budget Direct, NRMA, Allianz, CGU and associated IAG companies.</p>
+        <p class="muted">If you're insured with one of these, we can't take your claim. You're still welcome to book if you're paying privately.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Insurance questions" intro="The things people ask the office most about claims and choosing a repairer." items={faq} />
+  <Closing />
+</Base>

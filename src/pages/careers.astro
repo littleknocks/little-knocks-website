@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+
+const why = [
+  { t: 'A 4-day week', d: 'Monday to Thursday. A long weekend, every week.' },
+  { t: 'A new workshop', d: 'A purpose-built space with [booth and equipment detail].' },
+  { t: 'Room to grow', d: 'The team is growing, and so are the roles in it. [Training and progression]' },
+  { t: 'Pay that reflects the work', d: 'Competitive rates for people who do the job properly.' },
+];
+const roles = [
+  { t: 'Qualified panel beater', d: 'Insurance and private work on all makes, with a focus on getting it right the first time. Apprentices are encouraged to apply.', req: ['A relevant Australian qualification', "A driver's licence", 'Australian working rights'] },
+  { t: 'Qualified paint sprayer', d: 'Consistent, detail-focused refinishing in a busy shop. Apprentices in their 3rd or 4th year who can already paint competently are welcome.', req: ['A relevant Australian trade certificate', 'Confident with solvent and water-based paints', 'Good time management, and a team player'] },
+];
+---
+<Base title="Careers" current="/careers/" headerInHero description="We're moving into a new workshop and growing the team. Panel beaters and paint sprayers, four days a week.">
+  <PageHero current="/careers/" label="Careers" title="Good work," tone="four days a week." text="We're moving into a new workshop and growing the team. We're after panel beaters and paint sprayers who take pride in the finish." note="Photo to come: spray painter in the booth">
+    <a class="btn btn--on-dark" href="#roles">See open roles</a>
+  </PageHero>
+
+  <section class="wrap section stack" style="gap: 48px; padding-top: 128px">
+    <h2 class="h2">Why work here</h2>
+    <div class="points">
+      {why.map((n) => <div class="point"><h3 class="h3">{n.t}</h3><p>{n.d}</p></div>)}
+    </div>
+  </section>
+
+  <section id="roles" class="wrap section section--tight-top" style="padding-bottom: 128px">
+    <div class="split">
+      <div class="split__intro" style="flex: 4 1 300px">
+        <h2 class="h2">Open roles</h2>
+        <p class="muted">Don't see your role? Apply anyway and tell us what you do.</p>
+      </div>
+      <div class="split__body" style="flex: 8 1 560px; border-top: 1px solid var(--line)">
+        {roles.map((r) => (
+          <article class="stack" style="gap: 14px; padding-block: 32px; border-bottom: 1px solid var(--line)">
+            <div class="head-row" style="align-items: center; gap: 12px 24px">
+              <h3 style="font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.015em">{r.t}</h3>
+              <span class="label" style="min-height: 28px; padding: 0 12px; border-radius: 999px; background: var(--fill-subtle); display: inline-flex; align-items: center">Full time, Brendale</span>
+            </div>
+            <p class="muted" style="max-width: 62ch">{r.d}</p>
+            <ul class="muted body-sm" style="padding-left: 20px; line-height: 1.7">{r.req.map((q) => <li>{q}</li>)}</ul>
+            <a class="btn btn--outline btn--sm" href="#apply" style="align-self: flex-start; margin-top: 6px">Apply for this role</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="band frame on-dark">
+    <div class="wrap split">
+      <div class="split__intro" style="flex: 4 1 300px">
+        <span class="label muted">Apply</span>
+        <h2 class="display">One form, <span class="tone">any role.</span></h2>
+        <p class="tone">It takes a few minutes. We read every application and reply within [timeframe].</p>
+      </div>
+      <form class="split__body form" style="flex: 8 1 560px" onsubmit="return false">
+        <div class="field field--full"><label for="c-role">Role</label><select class="input" id="c-role"><option>Qualified panel beater</option><option>Qualified paint sprayer</option><option>Apprentice</option><option>Something else</option></select></div>
+        <div class="field"><label for="c-first">First name</label><input class="input" id="c-first" autocomplete="given-name" /></div>
+        <div class="field"><label for="c-last">Last name</label><input class="input" id="c-last" autocomplete="family-name" /></div>
+        <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="c-mobile">Mobile</label><input class="input" id="c-mobile" type="tel" autocomplete="tel" /></div>
+        <div class="field"><label for="c-suburb">Suburb</label><input class="input" id="c-suburb" /></div>
+        <div class="field"><label for="c-rights">Right to work in Australia</label><select class="input" id="c-rights"><option>Choose one</option><option>Citizen or permanent resident</option><option>Visa with work rights</option></select></div>
+        <div class="field"><label for="c-licence">Driver's licence</label><select class="input" id="c-licence"><option>Choose one</option><option>Open</option><option>Provisional</option><option>Learner</option><option>None</option></select></div>
+        <div class="field field--full"><label for="c-quals">Qualifications and experience</label><textarea class="input" id="c-quals" rows="4"></textarea></div>
+        <div class="field field--full">
+          <span class="field__label">Resume</span>
+          <label class="drop" for="c-cv"><Icon name="upload" size={18} /><span><strong>Choose a file</strong> or drop it here, PDF or Word</span></label>
+          <input id="c-cv" type="file" accept=".pdf,.doc,.docx" class="sr-only" />
+        </div>
+        <div class="form__full"><button class="btn btn--primary btn--lg" type="submit" data-hide-bookbar>Send application</button></div>
+        <p class="form__full preview-note">Preview only: this form doesn't send anything yet.</p>
+      </form>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+---
+// Line icons, drawn at 16 to 20px in the colour of the text around them.
+interface Props { name: 'arrow' | 'arrow-left' | 'plus' | 'minus' | 'menu' | 'close' | 'tick' | 'star' | 'download' | 'upload'; size?: number; class?: string }
+const { name, size = 16, class: cls } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 16 16" fill={name === 'star' ? 'currentColor' : 'none'} stroke={name === 'star' ? 'none' : 'currentColor'} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class={cls}>
+  {name === 'arrow' && <path d="M3 8h10M9 4l4 4-4 4" />}
+  {name === 'arrow-left' && <path d="M13 8H3M7 4L3 8l4 4" />}
+  {name === 'plus' && <path d="M8 3v10M3 8h10" />}
+  {name === 'minus' && <path d="M3 8h10" />}
+  {name === 'menu' && <path d="M2 5.5h12M2 10.5h12" />}
+  {name === 'close' && <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />}
+  {name === 'tick' && <path d="M3.5 8.5l2.8 2.8L12.5 5" />}
+  {name === 'star' && <path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" />}
+  {name === 'download' && <path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13h10" />}
+  {name === 'upload' && <path d="M8 11V3M4.5 6.5L8 3l3.5 3.5M3 13h10" />}
+</svg>

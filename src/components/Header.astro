@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import { nav, services, status, bookHref } from '../data/site';
+interface Props { current?: string; deep?: boolean }
+const { current, deep = false } = Astro.props;
+const isCurrent = (href: string) => current === href;
+---
+<header class:list={['site-header', 'on-dark', { 'site-header--deep': deep }]}>
+  <a class="site-header__logo" href="/" aria-label="Little Knocks home">
+    <img src="/images/logo-reversed.png" alt="Little Knocks Accident Repair Centre" width="192" height="60" />
+  </a>
+  <nav class="site-header__nav" aria-label="Main">
+    {nav.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
+  </nav>
+  <a class="btn btn--primary site-header__book" href={bookHref} aria-current={current === bookHref ? 'page' : undefined}>Book a quote</a>
+  <button class="site-header__menu" type="button" aria-label="Open menu" aria-haspopup="dialog" data-menu-open>
+    <Icon name="menu" size={18} />
+  </button>
+</header>
+
+<dialog class="menu on-dark" aria-label="Menu" data-menu>
+  <div class="menu__inner">
+    <div class="menu__top">
+      <img src="/images/logo-reversed.png" alt="Little Knocks Accident Repair Centre" width="192" height="60" />
+      <button class="site-header__menu" style="display:inline-flex" type="button" aria-label="Close menu" data-menu-close>
+        <Icon name="close" size={18} />
+      </button>
+    </div>
+    <nav class="menu__nav" aria-label="Main">
+      <div class="menu__group">
+        <a href="/services/">Services</a>
+        <div class="menu__chips">
+          {services.map((s) => <a href={s.href}>{s.label}</a>)}
+        </div>
+      </div>
+      {nav.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <div class="menu__foot">
+      <span class="menu__status">{status.short}</span>
+      <a class="btn btn--primary btn--lg" href={bookHref}>Book a quote <Icon name="arrow" /></a>
+      <span class="menu__existing">Repair in progress? <a class="link" href="/find-us/#existing">Check in here</a></span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  document.querySelectorAll('[data-menu-open]').forEach((b) => b.addEventListener('click', () => menu?.showModal()));
+  document.querySelectorAll('[data-menu-close]').forEach((b) => b.addEventListener('click', () => menu?.close()));
+  menu?.addEventListener('click', (e) => { if (e.target === menu) menu.close(); });
+</script>

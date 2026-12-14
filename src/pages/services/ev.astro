@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Steps from '../../components/Steps.astro';
+import Faq from '../../components/Faq.astro';
+import Closing from '../../components/Closing.astro';
+
+const different = [
+  { t: 'High-voltage safety', d: 'The high-voltage system is made safe by a trained technician before work starts near it.' },
+  { t: 'Battery and heat', d: 'Battery packs limit how much heat the car can take, so paint is cured to suit.' },
+  { t: 'Lifting and weight', d: 'EVs are heavier, and the battery sets where the car can safely be lifted and supported.' },
+  { t: 'Sensors and cameras', d: "Driver-assistance sensors near the damage are checked after the repair. [Confirm what's done in-house]" },
+];
+const steps = [
+  { word: 'Book', title: "Book and tell us it's an EV", text: 'Choose a quote inspection and note the make and model.' },
+  { word: 'Quote', title: 'Inspection and quote', text: 'We check the damage and anything near high-voltage parts, then quote in writing.' },
+  { word: 'Repair', title: 'Made safe, then repaired', text: 'The car is made safe before work starts, then repaired and painted to suit.' },
+  { word: 'Pick up', title: 'Checked and returned', text: 'Systems are checked before handover, and the repair is guaranteed for life.' },
+];
+const faq = [
+  { q: 'Which EV makes do you repair?', a: '[Answer from the office]' },
+  { q: "Will a repair affect my manufacturer's warranty?", a: '[Answer from the office]' },
+  { q: 'Do you repair batteries or motors?', a: '[Answer from the office]' },
+  { q: 'Should I charge the car before I drop it off?', a: '[Answer from the office]' },
+];
+---
+<Base title="EV repairs" current="/services/" headerInHero description="An EV needs a different approach to safety, handling and paint. Our team is trained for it.">
+  <PageHero current="/services/" label="EV repairs" title="Electric vehicles," tone="repaired by trained hands." text="An EV needs a different approach to safety, handling and paint. Our team is trained for it." note="Photo to come: EV on the hoist, high-voltage tags on" />
+
+  <section class="band frame on-dark" style="margin-top: 32px">
+    <div class="wrap stack" style="gap: 56px">
+      <div class="head-row">
+        <h2 class="display" style="max-width: 720px">What's different <span class="tone">about an EV repair.</span></h2>
+        <p class="tone" style="max-width: 400px">The panels and paint are familiar. What's underneath them changes how the job is done.</p>
+      </div>
+      <div class="points">
+        {different.map((n) => <div class="point"><h3 class="h3">{n.t}</h3><p>{n.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top: 128px">
+    <div class="split" style="align-items: center">
+      <div class="split__intro">
+        <span class="label muted">Training</span>
+        <h2 class="h2">Trained for high-voltage work.</h2>
+        <p class="muted">[Name of the EV training or certification, who on the team holds it, and what it covers]</p>
+        <p class="muted">Tell us your car is an EV when you book, so the right technician inspects it.</p>
+      </div>
+      <div class="split__body"><div class="ph ph--wide">Photo to come: technician in high-voltage gloves</div></div>
+    </div>
+  </section>
+
+  <section class="wrap section section--tight-top stack" style="gap: 48px; padding-bottom: 64px">
+    <h2 class="h2">How an EV repair works</h2>
+    <Steps items={steps} four />
+  </section>
+
+  <Faq title="EV questions" intro="What EV owners ask most before booking." items={faq} />
+  <Closing />
+</Base>

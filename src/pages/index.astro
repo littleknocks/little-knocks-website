@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Steps from '../components/Steps.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import Closing from '../components/Closing.astro';
+import Icon from '../components/Icon.astro';
+import { guides, guideHref } from '../data/resources';
+
+const steps = [
+  { word: 'Check', title: "Check we're the right fit", text: 'A short checklist covers the work we take on and the insurers we work with.' },
+  { word: 'Book', title: 'Book an inspection', text: 'Pick a time online. Hail damage has its own, longer assessment.' },
+  { word: 'Quote', title: 'Inspection and quote', text: 'We look at the damage in person and give you a written quote, valid for 30 days.' },
+  { word: 'Drop off', title: 'Drop off', text: "Bring the car in on the agreed day. We'll confirm the timeline before we start." },
+  { word: 'Repair', title: 'Repair', text: 'Panel, paint and finishing in our workshop. If anything changes, we tell you first.' },
+  { word: 'Pick up', title: 'Pick up', text: "We'll let you know when it's ready. Please collect within 2 business days." },
+];
+const standards = [
+  { t: 'We see it before we quote it', d: 'Every quote follows an inspection in person, so the price you get is the price of the real job.' },
+  { t: 'Guaranteed for life', d: "Our workmanship carries a lifetime guarantee. New parts carry the manufacturer's warranty." },
+  { t: 'No surprises', d: 'If the scope or price changes once work starts, we tell you before we go any further.' },
+];
+// Stand-ins for the live Google feed.
+const reviews = [
+  { q: 'Extremely good customer service. Little Knocks went above and beyond to complete works in a very short time.', n: 'Harley Boyd' },
+  { q: 'Great people; great work; great prices! A truly honest owner, am very happy with the work.', n: 'Steve Pulvernis' },
+  { q: 'High quality work, great service and good price. Highly recommended.', n: 'Alexander Kayrin' },
+];
+const featured = [guides[0], guides[1], guides[4]];
+---
+<Base title="Home" headerInHero>
+  <PageHero variant="home" photo="workshop" title="Repaired properly," tone="the first time." text="Accident repairs from our Brendale workshop in North Brisbane, backed by a lifetime workmanship guarantee." note="Photo for now, video to come">
+    <a class="btn btn--primary btn--lg" href="/book-a-quote/">Book a quote <Icon name="arrow" /></a>
+  </PageHero>
+
+  <div class="trust">
+    <span><span class="trust__num">4.9</span><span class="muted">from 156 Google reviews</span></span>
+    <span class="trust__rule" aria-hidden="true"></span>
+    <span style="font-weight: 500">Lifetime workmanship guarantee</span>
+    <span class="trust__rule" aria-hidden="true"></span>
+    <span style="font-weight: 500">[Award name] 2025</span>
+    <span class="trust__rule" aria-hidden="true"></span>
+    <span class="muted">All makes, including European and EV</span>
+  </div>
+
+  <section class="band frame on-dark" style="margin-top: 32px">
+    <div class="wrap stack" style="gap: 48px">
+      <div class="head-row">
+        <h2 class="display">Four services.<br /><span class="tone">One standard.</span></h2>
+        <p class="tone">Private and insurance work on all makes, from a scuffed bumper to major collision repairs.</p>
+      </div>
+      <div class="cards cards--swipe">
+        <ServiceCard href="/services/" chip="Smash repairs" title="Panels, bumpers and paint," tone="done right." photo="workshop" />
+        <ServiceCard href="/services/insurance/" chip="Insurance" title="It's your car." tone="You choose who repairs it." note="Customer at the counter" />
+        <ServiceCard href="/services/hail/" chip="Hail" title="Hail damage out," tone="original paint kept." note="Light across a dented roof" />
+        <ServiceCard href="/services/ev/" chip="EV repairs" title="Electric vehicles," tone="repaired by trained hands." note="EV on the hoist" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section stack" style="gap: 48px; padding-top: 128px">
+    <div class="head-row">
+      <h2 class="h2">How it works</h2>
+      <p class="muted">From checking we're the right fit to driving away.</p>
+    </div>
+    <Steps items={steps} />
+  </section>
+
+  <section class="wrap section section--tight-top">
+    <div class="split">
+      <div class="split__intro">
+        <span class="label muted">Our standards</span>
+        <h2 class="h2">Done properly, <span class="tone">or not at all.</span></h2>
+        <p class="muted">[Short line from Sarah's mission and values]</p>
+      </div>
+      <div class="split__body rows">
+        {standards.map((s) => <div class="row"><h3 class="h3">{s.t}</h3><p>{s.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section stack" style="gap: 48px; padding-top: 64px">
+    <div class="head-row">
+      <h2 class="h2">What customers say</h2>
+      <p style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; font-size: 15px; max-width: none">
+        <span style="font-size: 22px; font-weight: 600">4.9</span><span class="muted">156 Google reviews</span>
+        <a class="link" href="#">Read them on Google</a>
+      </p>
+    </div>
+    <div class="reviews">
+      {reviews.map((r) => (
+        <figure class="review">
+          <span class="stars" role="img" aria-label="5 out of 5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" />)}</span>
+          <blockquote>"{r.q}"</blockquote>
+          <figcaption>{r.n}, on Google</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="photo-band frame on-dark">
+    <div class="photo-band__shade"></div>
+    <span class="hero__note" style="top: 20px; bottom: auto">Photo to come: the whole crew in the new workshop</span>
+    <div class="wrap head-row">
+      <div class="stack" style="gap: 12px; max-width: 620px">
+        <span class="label muted">The team and the new workshop</span>
+        <h2 class="h2">A bigger home for <span class="tone">a growing team.</span></h2>
+      </div>
+      <a class="btn btn--on-dark" href="/about/">Meet the team</a>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top: 128px">
+    <div class="split" style="align-items: center">
+      <div class="split__intro">
+        <span class="label muted">Dealerships and fleets</span>
+        <h2 class="h2">Repair capacity for trade clients.</h2>
+        <p class="muted">European vehicle experience, reliable turnaround and clear reporting, kept separate from private bookings.</p>
+        <a class="btn btn--outline" href="/dealerships-and-fleets/" style="margin-top: 8px">Trade enquiries</a>
+      </div>
+      <div class="split__body"><div class="ph ph--wide">Photo to come: row of trade vehicles in the yard</div></div>
+    </div>
+  </section>
+
+  <section class="wrap section section--tight-top stack" style="gap: 40px; padding-bottom: 128px">
+    <div class="head-row">
+      <h2 class="h2">Resources</h2>
+      <a class="link body-sm" href="/resources/">All resources</a>
+    </div>
+    <div class="rcards rcards--swipe">
+      {featured.map((g) => <ResourceCard href={guideHref(g)} topic={g.topic} coverTitle={g.coverTitle} title={g.title} meta={g.meta} ground={g.ground} shape={g.shape} />)}
+    </div>
+  </section>
+
+  <Closing />
+</Base>

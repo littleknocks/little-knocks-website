@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+const offer = [
+  { t: 'Capacity', d: 'A larger workshop and a growing team, with room set aside for trade work. [Capacity detail]' },
+  { t: 'European vehicles', d: "Decades of experience on European makes, starting with Scott's VW Audi apprenticeship." },
+  { t: 'Turnaround', d: 'Agreed timeframes, so stock gets back on the floor and vehicles back on the road. [Typical turnaround]' },
+  { t: 'Reporting', d: "Clear updates on every vehicle, from quote to completion. [What's reported, and how often]" },
+];
+const together = [
+  { t: 'A first conversation', d: 'Tell us about your vehicles, volumes and what you need from a repairer.' },
+  { t: 'Agreed terms', d: "How vehicles come in, how quotes are approved, and how and when you're invoiced." },
+  { t: 'A direct contact', d: 'Trade work goes through one person, not the public booking calendar. [Who]' },
+];
+---
+<Base title="Dealerships and fleets" current="/dealerships-and-fleets/" headerInHero description="Dealership and fleet repairs, handled separately from private bookings, with reporting you can rely on.">
+  <PageHero current="/dealerships-and-fleets/" label="Dealerships and fleets" title="Repair capacity" tone="for trade clients." text="Dealership and fleet repairs, handled separately from private bookings, with reporting you can rely on." note="Photo to come: row of trade vehicles in the yard">
+    <a class="btn btn--on-dark" href="#enquiry">Make a trade enquiry</a>
+  </PageHero>
+
+  <section class="wrap section stack" style="gap: 48px; padding-top: 128px">
+    <div class="head-row">
+      <h2 class="h2" style="max-width: 640px">What trade clients get <span class="tone">from Little Knocks.</span></h2>
+      <p class="muted">The same standard of repair as every private job, set up to suit the way your business runs.</p>
+    </div>
+    <div class="points">
+      {offer.map((n) => <div class="point"><h3 class="h3">{n.t}</h3><p>{n.d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap section section--tight-top" style="padding-bottom: 128px">
+    <div class="split">
+      <div class="split__intro">
+        <span class="label muted">Working together</span>
+        <h2 class="h2">Set up once, then it just runs.</h2>
+      </div>
+      <div class="split__body rows">
+        {together.map((r) => <div class="row"><h3 class="h3">{r.t}</h3><p>{r.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="enquiry" class="band frame on-dark">
+    <div class="wrap split">
+      <div class="split__intro">
+        <span class="label muted">Trade enquiry</span>
+        <h2 class="display">Let's talk <span class="tone">trade.</span></h2>
+        <p class="tone">Tell us a little about your business and we'll be in touch within [timeframe]. For a single private repair, book a quote instead.</p>
+      </div>
+      <form class="split__body form" onsubmit="return false">
+        <div class="field"><label for="t-biz">Business name</label><input class="input" id="t-biz" autocomplete="organization" /></div>
+        <div class="field"><label for="t-name">Your name</label><input class="input" id="t-name" autocomplete="name" /></div>
+        <div class="field"><label for="t-email">Work email</label><input class="input" id="t-email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="t-phone">Phone</label><input class="input" id="t-phone" type="tel" autocomplete="tel" /></div>
+        <fieldset class="form__full">
+          <legend style="padding-bottom: 10px">Type of business</legend>
+          <div class="radio-pills">
+            <label class="radio-pill"><input type="radio" name="biz" checked />Dealership</label>
+            <label class="radio-pill"><input type="radio" name="biz" />Fleet operator</label>
+            <label class="radio-pill"><input type="radio" name="biz" />Other</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="t-vol">Vehicles needing repair each month</label><select class="input" id="t-vol"><option>Fewer than 5</option><option>5–20</option><option>More than 20</option></select></div>
+        <div class="field"><label for="t-makes">Main makes</label><input class="input" id="t-makes" placeholder="For example, VW, Audi, Toyota" /></div>
+        <div class="field field--full"><label for="t-msg">Anything else we should know</label><textarea class="input" id="t-msg" rows="4"></textarea></div>
+        <div class="form__full"><button class="btn btn--primary btn--lg" type="submit" data-hide-bookbar>Send enquiry</button></div>
+        <p class="form__full preview-note">Preview only: this form doesn't send anything yet.</p>
+      </form>
+    </div>
+  </section>
+</Base>

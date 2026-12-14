@@ -1,0 +1,59 @@
+/* Little Knocks design tokens. Source: the Little Knocks style guide (tokens.json).
+   Every colour and font in the site goes through these. */
+:root {
+  /* Colour */
+  --navy: #1e2a5c;          /* text on white, header pill, navy bands */
+  --navy-deep: #141c40;     /* footer */
+  --white: #ffffff;         /* the page; no off-white */
+  --text-muted: #586078;    /* secondary text on white (6.3:1) */
+  --on-navy-muted: #b6bcd1; /* secondary text on navy (7.2:1) */
+  --line: #e2e5eb;          /* hairline rules */
+  --line-on-navy: #36437a;  /* hairlines on navy */
+  --border-strong: #8a91a3; /* field borders (3.2:1) */
+  --fill-subtle: #f1f2f5;   /* control fills only */
+  --red: #d7262e;           /* Book a quote, and form submits. Nothing else. */
+  --red-hover: #b91f27;
+  --error: #b3121b;
+  --success: #1f7a4d;
+  --focus: #1e2a5c;
+  --photo-shade: rgba(0, 0, 0, 0.58); /* even black overlay on photos, set by contrast */
+  --placeholder: #2b3352;   /* stand-in for photos still to be shot */
+  --placeholder-light: #dfe2e8;
+
+  /* Type */
+  --font-sans: 'Inter Tight Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --content-max: 1280px;
+  --reading-max: 680px;
+  --gutter: 64px;
+  --frame-margin: 16px;
+  --section-space: 96px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 20px;
+    --frame-margin: 12px;
+    --section-space: 64px;
+    --radius-lg: 18px;
+  }
+}

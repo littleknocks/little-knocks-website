@@ -1,0 +1,32 @@
+---
+import Header from './Header.astro';
+interface Props {
+  variant?: 'home' | 'page';
+  current?: string;
+  label?: string;
+  title: string;
+  /** Second, grey half of a two-tone headline. */
+  tone?: string;
+  text?: string;
+  /** 'workshop' uses the workshop photo; leave empty for a placeholder. */
+  photo?: 'workshop';
+  /** Describes the photo or video still to be shot. */
+  note?: string;
+}
+const { variant = 'page', current, label, title, tone, text, photo, note } = Astro.props;
+const Tag = variant === 'home' ? 'h1' : 'h1';
+---
+<section class:list={['hero', `hero--${variant}`, 'frame', 'on-dark']}>
+  {photo === 'workshop' && (
+    <img class="hero__media" src="/images/workshop-1600.jpg" srcset="/images/workshop-900.jpg 900w, /images/workshop-1600.jpg 1600w" sizes="100vw" alt="" fetchpriority="high" width="1600" height="1067" />
+  )}
+  <div class:list={['hero__shade', { 'hero__shade--bottom': !photo }]}></div>
+  <Header current={current} />
+  <div class="hero__body">
+    {label && <span class="label muted">{label}</span>}
+    <Tag class={variant === 'home' ? 'display-xl' : 'display'}>{title}{tone && <><br /><span class="tone">{tone}</span></>}</Tag>
+    {text && <p class="lead">{text}</p>}
+    <slot />
+  </div>
+  {note && <span class="hero__note">{note}</span>}
+</section>

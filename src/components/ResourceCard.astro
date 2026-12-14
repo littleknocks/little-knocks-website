@@ -1,0 +1,19 @@
+---
+interface Props { href: string; topic: string; coverTitle: string; title: string; meta?: string; ground?: 'light' | 'navy'; shape: 'disc' | 'square' | 'pill' | 'ring'; tag?: string }
+const { href, topic, coverTitle, title, meta, ground = 'light', shape, tag } = Astro.props;
+const navy = ground === 'navy';
+const a = navy ? '#36437a' : '#1e2a5c';
+const b = navy ? '#141c40' : '#e2e5eb';
+---
+<a class="rcard" href={href} data-topic={tag ?? topic}>
+  <div class:list={['cover', { 'cover--navy': navy }]}>
+    {shape === 'disc' && <svg width="180" height="200" viewBox="0 0 180 200" aria-hidden="true" style="right:0;bottom:0"><circle cx="180" cy="200" r="120" fill={navy ? '#36437a' : '#1e2a5c'} /><circle cx="180" cy="200" r="60" fill={navy ? '#141c40' : '#e2e5eb'} /></svg>}
+    {shape === 'square' && <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true" style="right:0;top:0"><rect x="80" y="-40" width="180" height="180" rx="16" fill={navy ? '#36437a' : '#1e2a5c'} /><rect x="140" y="40" width="120" height="120" rx="16" fill={navy ? '#141c40' : '#e2e5eb'} /></svg>}
+    {shape === 'pill' && <svg width="160" height="56" viewBox="0 0 160 56" aria-hidden="true" style="right:24px;top:24px"><rect x="0" y="0" width="160" height="24" rx="12" fill={a} /><rect x="40" y="32" width="120" height="24" rx="12" fill={b} /></svg>}
+    {shape === 'ring' && <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true" style="right:-40px;top:-40px"><circle cx="100" cy="100" r="84" fill="none" stroke={a} stroke-width="24" /><circle cx="100" cy="100" r="40" fill={b} /></svg>}
+    <span class="label">{topic}</span>
+    <span class="cover__title">{coverTitle}</span>
+  </div>
+  {meta && <span class="label muted">{meta}</span>}
+  <span class="rcard__title">{title}</span>
+</a>

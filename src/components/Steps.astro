@@ -1,0 +1,14 @@
+---
+interface Step { word: string; title: string; text: string; link?: { href: string; label: string } }
+interface Props { items: Step[]; four?: boolean }
+const { items, four = false } = Astro.props;
+---
+<ol class:list={['steps', { 'steps--four': four }]}>
+  {items.map((s, i) => (
+    <li class="step">
+      <span class="chip-step label"><span>Step {String(i + 1).padStart(2, '0')}</span><span>{s.word}</span></span>
+      <h3 class="h3">{s.title}</h3>
+      <p>{s.text}{s.link && <> <a class="link" href={s.link.href}>{s.link.label}</a></>}</p>
+    </li>
+  ))}
+</ol>
