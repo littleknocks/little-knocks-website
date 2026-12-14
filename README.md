@@ -2,7 +2,7 @@
 
 The new website for Little Knocks Accident Repair Centre, Brendale. Built with [Astro](https://astro.build) as a static site and hosted on Cloudflare.
 
-**Status:** work-in-progress preview. It's hidden from search engines (see "Before launch") and the forms don't send anything yet.
+**Status:** work-in-progress preview. Not password-protected, but every page tells search engines not to index it (an `X-Robots-Tag: noindex` header plus a robots meta tag). The forms don't send anything yet.
 
 ## Run it locally
 
@@ -35,7 +35,7 @@ Cloudflare builds and deploys every push to `main`. Build command `npm run build
 ## Before launch
 
 - Remove the `X-Robots-Tag` line from `public/_headers`.
-- Replace `public/robots.txt` with one that allows crawling and lists the sitemap.
+- Add a `Sitemap:` line to `public/robots.txt`.
 - Remove the `robots` meta tag and the preview banner in `src/layouts/Base.astro`.
 - Connect the forms (trade enquiry, careers) and embed the real Acuity booking.
 - Replace every `[placeholder]` and "Photo to come" slot.

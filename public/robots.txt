@@ -1,3 +1,6 @@
-# Preview site. Remove this block at launch.
+# Preview site. Crawlers are allowed in on purpose, so they can read the
+# "noindex" header and meta tag on every page and keep the site out of search.
+# (A Disallow here would hide that noindex from them.)
+# At launch: add the sitemap line, and remove the noindex header and meta tag.
 User-agent: *
-Disallow: /
+Allow: /
