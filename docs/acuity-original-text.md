@@ -12,7 +12,19 @@ Text removed from the Acuity scheduling page when it was embedded on the new sit
 
 The site covers all three points: the status line (quote wait times) and the Step 01 "Before you book" checklist (insurers, vehicle must come in, work we don't take on).
 
-## Appointment types (unchanged, for reference)
+## Appointment descriptions (trimmed 15 December 2026)
+
+Repair Consultation, original:
+
+> Please note that we currently don't have capacity to do the following work:, fitting of custom parts, fitting aftermarket parts, chrome delete/colour coding and custom paintwork, Restoration/classic vehicles, or severe rust.
+>
+> Please don't book an appointment if you require one of the above services. If you are unsure, please contact our friendly team on 07 3205 1038 so we can assist you.
+
+Hail, original:
+
+> Please allow between 15-30 Minutes for us to complete a full hail assessment.
+
+## Appointment types (for reference)
 
 - Repair Consultation (Little Knocks Brendale): ID 58701539, 15 minutes. Description starts: "Please note that we currently don't have capacity to do the following work: fitting of custom parts, fitting aftermarket parts, chrome delete/colour coding and custom paintwork, Restoration/classic vehicles, or severe rust…"
 - Repair consultation-Long consultation for Hail: ID 86065575, 15 minutes. "Please allow between 15-30 Minutes for us to complete a full hail assessment."
