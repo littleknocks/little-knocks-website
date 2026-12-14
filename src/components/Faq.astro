@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-interface Props { title: string; intro: string; items: { q: string; a: string }[]; cta?: { label: string; style?: 'primary' | 'outline' } }
+interface Props { title: string; intro: string; items: { q: string; a: string }[]; cta?: { label: string; style?: 'primary' | 'outline'; href?: string } }
 const { title, intro, items, cta = { label: 'Book a quote', style: 'primary' } } = Astro.props;
 ---
 <section class="wrap section section--tight-top">
@@ -8,7 +8,7 @@ const { title, intro, items, cta = { label: 'Book a quote', style: 'primary' } }
     <div class="split__intro" style="gap: 24px">
       <h2 class="h2">{title}</h2>
       <p class="muted" style="max-width: 380px">{intro}</p>
-      <a class:list={['btn', cta.style === 'outline' ? 'btn--outline' : 'btn--primary']} href="/book-a-quote/" data-hide-bookbar>{cta.label}</a>
+      <a class:list={['btn', cta.style === 'outline' ? 'btn--outline' : 'btn--primary']} href={cta.href ?? '/book-a-quote/'} data-hide-bookbar>{cta.label}</a>
     </div>
     <div class="split__body faq">
       {items.map((item, i) => (

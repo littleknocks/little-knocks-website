@@ -328,4 +328,3 @@ textarea.input { padding: 14px 16px; line-height: 1.5; resize: vertical; }
 @media (prefers-reduced-motion: reduce) { .bookbar { transition: none; } }
 
 /* ---------- Preview banner ---------- */
-.preview-banner { background: var(--fill-subtle); color: var(--text-muted); font-size: 13px; text-align: center; padding: 6px 16px; }

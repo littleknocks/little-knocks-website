@@ -1,11 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import { status } from '../data/site';
-interface Props { title?: string; tone?: string; cta?: string }
-const { title = 'Had a little knock?', tone = "Let's take a look.", cta = 'Book a quote' } = Astro.props;
+interface Props { title?: string; tone?: string; cta?: string; href?: string }
+const { title = 'Had a little knock?', tone = "Let's take a look.", cta = 'Book a quote', href = '/book-a-quote/' } = Astro.props;
 ---
 <section class="closing" data-hide-bookbar>
   <h2 class="display">{title}<br /><span class="tone">{tone}</span></h2>
   <p class="lead muted">{status.main}.</p>
-  <a class="btn btn--primary btn--lg" href="/book-a-quote/">{cta} <Icon name="arrow" /></a>
+  <a class="btn btn--primary btn--lg" href={href}>{cta} <Icon name="arrow" /></a>
 </section>

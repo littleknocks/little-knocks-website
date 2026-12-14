@@ -36,7 +36,7 @@ Cloudflare builds and deploys every push to `main`. Build command `npm run build
 
 - Remove the `X-Robots-Tag` line from `public/_headers`.
 - Add a `Sitemap:` line to `public/robots.txt`.
-- Remove the `robots` meta tag and the preview banner in `src/layouts/Base.astro`.
-- Connect the forms (trade enquiry, careers) and embed the real Acuity booking.
+- Remove the `robots` meta tag in `src/layouts/Base.astro`.
+- Connect the forms (trade enquiry, careers).
 - Replace every `[placeholder]` and "Photo to come" slot.
 - Add redirects from the old WordPress addresses in `public/_redirects`.

@@ -53,7 +53,7 @@ const faq = [
         <span class="label muted">The hail assessment</span>
         <h2 class="display">Start here. <span class="tone">It takes longer, for good reason.</span></h2>
         <p class="tone">Hail damage is spread across the whole car, so the assessment is a longer appointment than a standard quote: [length]. Choose it when you book.</p>
-        <a class="btn btn--primary btn--lg" href="/book-a-quote/" data-hide-bookbar style="margin-top: 8px">Book a hail assessment <Icon name="arrow" /></a>
+        <a class="btn btn--primary btn--lg" href="/book-a-quote/?type=hail#book" data-hide-bookbar style="margin-top: 8px">Book a hail assessment <Icon name="arrow" /></a>
       </div>
       <div class="split__body points" style="align-content: start; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
         {assessment.map((n) => <div class="point"><h3 class="h3">{n.t}</h3><p>{n.d}</p></div>)}
@@ -66,6 +66,6 @@ const faq = [
     <Steps items={steps} four />
   </section>
 
-  <Faq title="Hail questions" intro="What people ask most after a hail storm." items={faq} cta={{ label: 'Book a hail assessment', style: 'outline' }} />
-  <Closing title="Caught in the storm?" cta="Book a hail assessment" />
+  <Faq title="Hail questions" intro="What people ask most after a hail storm." items={faq} cta={{ label: 'Book a hail assessment', style: 'outline', href: '/book-a-quote/?type=hail#book' }} />
+  <Closing title="Caught in the storm?" cta="Book a hail assessment" href="/book-a-quote/?type=hail#book" />
 </Base>

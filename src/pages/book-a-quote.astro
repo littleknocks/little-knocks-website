@@ -8,14 +8,13 @@ const checks = [
   { t: "Check it's work we take on", d: "We don't currently do custom or aftermarket parts, chrome delete or colour coding, custom paintwork, restorations and classics, or severe rust." },
   { t: 'Hail damage?', d: "Choose the hail assessment below. It's a longer appointment." },
 ];
-// Mock calendar for November 2026 (1 Nov is a Sunday). Mon–Thu open, some days booked.
-const booked = [2, 9, 16];
-const days = Array.from({ length: 30 }, (_, i) => {
-  const n = i + 1;
-  const dow = (n + 5) % 7; // 0 = Monday
-  return { n, open: dow <= 3 && !booked.includes(n) };
-});
-const times = ['8:00am', '8:30am', '9:00am', '10:30am', '1:00pm', '2:30pm'];
+// Acuity appointment types (from the live scheduler, owner 31452704).
+const acuityOwner = '31452704';
+const types = [
+  { key: 'quote', id: '58701539', title: 'Quote inspection', text: 'Smash, insurance and EV repairs. About 15 minutes.' },
+  { key: 'hail', id: '86065575', title: 'Hail assessment', text: 'A full check of hail damage. Allow 15 to 30 minutes.' },
+];
+const acuitySrc = (id: string) => `https://app.acuityscheduling.com/schedule.php?owner=${acuityOwner}&appointmentType=${id}&ref=embedded_csp`;
 const notes = [
   { t: 'Cancelling', d: "Give us at least 2 business days' notice. You'll rebook at our next free slot, usually 4–5 weeks away." },
   { t: 'Missed appointments', d: "If you don't turn up without telling us, we won't be able to take future bookings from you." },
@@ -46,61 +45,25 @@ const notes = [
     </div>
   </section>
 
-  <section class="frame" style="border: 1px solid var(--line); padding-block: 80px">
-    <div class="wrap stack" style="gap: 48px; padding-inline: max(48px, var(--gutter))">
-      <div class="head-row">
-        <div class="stack" style="gap: 16px; align-items: flex-start">
-          <span class="chip-step label"><span>Step 02</span><span>Book</span></span>
-          <h2 class="h2">Choose a time</h2>
-        </div>
-        <span class="label muted">Booking by Acuity (mock-up)</span>
+  <section id="book" class="frame" style="border: 1px solid var(--line); padding-block: 80px; scroll-margin-top: 16px">
+    <div class="wrap stack" style="gap: 40px; padding-inline: max(48px, var(--gutter))">
+      <div class="stack" style="gap: 16px; align-items: flex-start">
+        <span class="chip-step label"><span>Step 02</span><span>Book</span></span>
+        <h2 class="h2">Choose a time</h2>
       </div>
 
-      <div class="booking" data-booking>
-        <fieldset class="booking__types">
-          <legend>Appointment</legend>
-          <label class="appt"><input type="radio" name="appt" checked /><span><strong>Quote inspection</strong><span class="muted">Smash, insurance and EV repairs. Takes [length].</span></span></label>
-          <label class="appt"><input type="radio" name="appt" /><span><strong>Hail assessment</strong><span class="muted">A longer appointment for hail damage. Takes [length].</span></span></label>
-        </fieldset>
+      <fieldset class="appts" data-appts>
+        <legend>Appointment</legend>
+        {types.map((t, i) => (
+          <label class="appt"><input type="radio" name="appt" value={t.key} data-id={t.id} checked={i === 0} /><span><strong>{t.title}</strong><span class="muted">{t.text}</span></span></label>
+        ))}
+      </fieldset>
 
-        <div class="booking__cal">
-          <div class="booking__month">
-            <span style="font-size: 19px; font-weight: 500">November 2026</span>
-            <span style="display: flex; gap: 8px">
-              <button type="button" class="round" aria-label="Previous month"><Icon name="arrow-left" /></button>
-              <button type="button" class="round" aria-label="Next month"><Icon name="arrow" /></button>
-            </span>
-          </div>
-          <div class="booking__dow label muted" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-          <div class="booking__days">
-            {Array.from({ length: 6 }).map(() => <span></span>)}
-            {days.map((d) => (
-              <button type="button" class="day" disabled={!d.open} aria-pressed={d.n === 3 ? 'true' : 'false'} aria-label={`${d.n} November${d.open ? '' : ', unavailable'}`} data-day={d.n}>{d.n}</button>
-            ))}
-          </div>
-        </div>
-
-        <div class="booking__times">
-          <span style="font-size: 15px; font-weight: 500" data-day-title>Tuesday 3 November</span>
-          <div class="booking__slots">
-            {times.map((t) => <button type="button" class="slot" aria-pressed={t === '9:00am' ? 'true' : 'false'}>{t}</button>)}
-          </div>
-          <span class="body-sm muted">Times shown in Brisbane time.</span>
-        </div>
+      <div class="acuity">
+        <iframe data-acuity title="Book an appointment with Little Knocks" width="100%" height="800" frameborder="0" allow="payment" src={acuitySrc(types[0].id)}></iframe>
+        <noscript><p><a class="link" href={acuitySrc(types[0].id)}>Open the booking calendar</a></p></noscript>
       </div>
-
-      <form class="form" style="padding-top: 32px; border-top: 1px solid var(--line)" onsubmit="return false">
-        <div class="field"><label for="bq-name">Name</label><input class="input" id="bq-name" autocomplete="name" /></div>
-        <div class="field"><label for="bq-mobile">Mobile</label><input class="input" id="bq-mobile" type="tel" autocomplete="tel" placeholder="04xx xxx xxx" /></div>
-        <div class="field"><label for="bq-email">Email</label><input class="input" id="bq-email" type="email" autocomplete="email" /></div>
-        <div class="field"><label for="bq-car">Vehicle make, model and rego</label><input class="input" id="bq-car" /></div>
-        <div class="field"><label for="bq-ins">Insurer, if claiming</label><input class="input" id="bq-ins" placeholder="Leave blank if paying privately" /></div>
-        <div class="form__full head-row" style="align-items: center">
-          <label class="tick" style="flex: 1 1 420px"><input type="checkbox" /><span>I've read and accept the <a class="link" href="/terms-and-conditions/">Terms and Conditions</a>, including the cancellation and no-show policy.</span></label>
-          <button class="btn btn--primary btn--lg" type="submit">Confirm booking</button>
-        </div>
-        <p class="form__full preview-note">Preview only: this mock-up shows how the restyled Acuity booking should look. Nothing is sent.</p>
-      </form>
+      <p class="body-sm muted">Bookings are made through Acuity, our booking system. You'll get a confirmation email straight away.</p>
     </div>
   </section>
 
@@ -116,39 +79,36 @@ const notes = [
 </Base>
 
 <style>
-  .booking { display: flex; flex-wrap: wrap; gap: 32px; }
-  .booking__types { flex: 1 1 300px; border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-  .booking__types legend { padding: 0 0 12px; font-size: 15px; font-weight: 500; }
+  .appts { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .appts legend { padding: 0 0 12px; font-size: 15px; font-weight: 500; }
   .appt { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); cursor: pointer; }
   .appt:has(input:checked) { border: 2px solid var(--navy); padding: 19px; }
+  .appt:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
   .appt input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--navy); flex: none; }
   .appt > span { display: flex; flex-direction: column; gap: 4px; }
   .appt strong { font-size: 19px; font-weight: 500; }
   .appt .muted { font-size: 15px; line-height: 1.5; }
-  .booking__cal { flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px; }
-  .booking__month { display: flex; justify-content: space-between; align-items: center; }
-  .round { width: 44px; height: 44px; border-radius: var(--radius-pill); border: 0; background: var(--fill-subtle); color: var(--navy); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-  .booking__dow, .booking__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
-  .day, .slot { min-height: 44px; border-radius: var(--radius-pill); border: 0; font: 500 15px var(--font-sans); cursor: pointer; background: var(--fill-subtle); color: var(--navy); }
-  .day:disabled { background: transparent; color: var(--border-strong); text-decoration: line-through; cursor: default; }
-  .day[aria-pressed='true'], .slot[aria-pressed='true'] { background: var(--navy); color: var(--white); }
-  .booking__times { flex: 1 1 220px; display: flex; flex-direction: column; gap: 12px; }
-  .booking__slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .slot { background: var(--white); border: 1px solid var(--border-strong); }
-  .slot[aria-pressed='true'] { border-color: var(--navy); }
+  .acuity { border-top: 1px solid var(--line); padding-top: 8px; }
+  .acuity iframe { display: block; width: 100%; min-height: 640px; border: 0; }
 </style>
 
+<script is:inline src="https://embed.acuityscheduling.com/js/embed.js"></script>
 <script>
-  const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  const title = document.querySelector('[data-day-title]');
-  document.querySelectorAll<HTMLButtonElement>('.day').forEach((btn) => btn.addEventListener('click', () => {
-    document.querySelectorAll('.day').forEach((d) => d.setAttribute('aria-pressed', 'false'));
-    btn.setAttribute('aria-pressed', 'true');
-    const n = Number(btn.dataset.day);
-    if (title) title.textContent = `${names[(n + 5) % 7]} ${n} November`;
-  }));
-  document.querySelectorAll('.slot').forEach((btn) => btn.addEventListener('click', () => {
-    document.querySelectorAll('.slot').forEach((s) => s.setAttribute('aria-pressed', 'false'));
-    btn.setAttribute('aria-pressed', 'true');
+  const frame = document.querySelector<HTMLIFrameElement>('[data-acuity]');
+  const radios = document.querySelectorAll<HTMLInputElement>('[data-appts] input');
+  const srcFor = (id: string) => `https://app.acuityscheduling.com/schedule.php?owner=31452704&appointmentType=${id}&ref=embedded_csp`;
+  const choose = (key: string, load: boolean) => {
+    const r = [...radios].find((x) => x.value === key);
+    if (!r || !frame) return;
+    r.checked = true;
+    if (load) frame.src = srcFor(r.dataset.id!);
+  };
+  const wanted = new URLSearchParams(location.search).get('type');
+  if (wanted && wanted !== 'quote') choose(wanted, true);
+  radios.forEach((r) => r.addEventListener('change', () => {
+    choose(r.value, true);
+    const url = new URL(location.href);
+    url.searchParams.set('type', r.value);
+    history.replaceState(null, '', url);
   }));
 </script>

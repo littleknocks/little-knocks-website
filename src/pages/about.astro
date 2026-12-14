@@ -9,10 +9,6 @@ const values = [
   { t: '[Value three]', d: '[What it means for the team, in one sentence]' },
   { t: '[Value four]', d: '[One sentence]' },
 ];
-const team = [
-  ['Summer', 'Office'], ['[Name]', 'Panel beater'], ['[Name]', 'Panel beater'], ['[Name]', 'Paint sprayer'],
-  ['[Name]', 'Paint sprayer'], ['[Name]', 'Apprentice'], ['[Name]', '[Role]'], ['[Name]', '[Role]'],
-];
 const workshop = [
   { n: '[Size]', d: 'of workshop floor' },
   { n: '[Booths]', d: '[Booth and equipment detail]' },
@@ -26,7 +22,7 @@ const awards = [
 ];
 ---
 <Base title="About" current="/about/" headerInHero description="Little Knocks started in 2021 with two people and a high standard. The team has grown since. The standard hasn't changed.">
-  <PageHero current="/about/" label="About Little Knocks" title="Founded on one idea:" tone="do it properly." text="Little Knocks started in 2021 with two people and a high standard. The team has grown since. The standard hasn't changed." note="Photo to come: the whole crew outside the new workshop" />
+  <PageHero current="/about/" label="About Little Knocks" title="Founded on one idea:" tone="do it properly." text="Little Knocks started in 2021 with two people and a high standard. The team has grown since. The standard hasn't changed." note="Photo to come: Scott and Sarah at the new workshop" />
 
   <section class="wrap section" style="padding-top: 128px">
     <div class="split">
@@ -52,16 +48,6 @@ const awards = [
       <div class="split__body rows">
         {values.map((r) => <div class="row"><h3 class="h3">{r.t}</h3><p>{r.d}</p></div>)}
       </div>
-    </div>
-  </section>
-
-  <section class="wrap stack" style="gap: 40px; padding-bottom: 128px">
-    <div class="head-row">
-      <h2 class="h2">The team</h2>
-      <a class="link body-sm" href="/careers/">We're hiring</a>
-    </div>
-    <div class="team">
-      {team.map(([n, r]) => <div class="stack" style="gap: 10px"><div class="ph ph--portrait"></div><strong style="font-weight: 600">{n}</strong><span class="label muted">{r}</span></div>)}
     </div>
   </section>
 
@@ -99,7 +85,5 @@ const awards = [
 </Base>
 
 <style>
-  .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px; }
   .award { display: flex; align-items: center; gap: 14px; }
-  @media (max-width: 760px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } }
 </style>
