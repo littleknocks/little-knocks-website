@@ -1,0 +1,10 @@
+---
+// "Stand-in photo by X on Unsplash". Links are dropped inside elements that are links themselves.
+import { stock, stockUserLink, unsplashLink, type StockKey } from '../data/stock';
+interface Props { name: StockKey; plain?: boolean; class?: string; style?: string }
+const { name, plain = false, class: cls, style } = Astro.props;
+const s = stock[name];
+---
+<span class:list={['stock-credit', cls]} style={style}>
+  {plain ? <>Stand-in photo by {s.name} on Unsplash</> : <>Stand-in photo by <a href={stockUserLink(s)} target="_blank" rel="noopener">{s.name}</a> on <a href={unsplashLink} target="_blank" rel="noopener">Unsplash</a></>}
+</span>

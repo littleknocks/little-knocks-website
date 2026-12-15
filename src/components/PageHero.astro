@@ -1,5 +1,7 @@
 ---
 import Header from './Header.astro';
+import StockCredit from './StockCredit.astro';
+import { stock as stockPhotos, stockSrc, stockSrcset, type StockKey } from '../data/stock';
 interface Props {
   variant?: 'home' | 'page';
   current?: string;
@@ -16,14 +18,18 @@ interface Props {
   photo?: 'workshop';
   /** Describes the photo or video still to be shot. */
   note?: string;
+  /** A stand-in Unsplash photo, until the real one is shot. */
+  stock?: StockKey;
 }
-const { variant = 'page', current, label, title, tone, text, photo, note, logo = false, lightHeader = false } = Astro.props;
+const { variant = 'page', current, label, title, tone, text, photo, note, logo = false, lightHeader = false, stock } = Astro.props;
+const sp = stock ? stockPhotos[stock] : undefined;
 ---
 <section class:list={['hero', `hero--${variant}`, 'frame', 'on-dark']}>
   {photo === 'workshop' && (
     <img class="hero__media" src="/images/workshop-1600.jpg" srcset="/images/workshop-900.jpg 900w, /images/workshop-1600.jpg 1600w" sizes="100vw" alt="" fetchpriority="high" width="1600" height="1067" />
   )}
-  <div class:list={['hero__shade', { 'hero__shade--bottom': !photo }]}></div>
+  {sp && <img class="hero__media" src={stockSrc(sp, 1600)} srcset={stockSrcset(sp)} sizes="100vw" alt="" fetchpriority="high" style={sp.position ? `object-position: ${sp.position}` : undefined} />}
+  <div class:list={['hero__shade', { 'hero__shade--bottom': !photo && !sp }]}></div>
   <Header current={current} light={lightHeader} />
   <div class="hero__body">
     {label && <span class="label muted">{label}</span>}
@@ -35,5 +41,5 @@ const { variant = 'page', current, label, title, tone, text, photo, note, logo =
     {text && <p class="lead">{text}</p>}
     <slot />
   </div>
-  {note && <span class="hero__note">{note}</span>}
+  {stock ? <StockCredit name={stock} class="hero__note" /> : note && <span class="hero__note">{note}</span>}
 </section>

@@ -1,15 +1,19 @@
 ---
 import Icon from './Icon.astro';
-interface Props { href: string; chip: string; title: string; tone: string; photo?: 'workshop'; note?: string; wide?: boolean }
-const { href, chip, title, tone, photo, note, wide = false } = Astro.props;
+import StockCredit from './StockCredit.astro';
+import { stock as stockPhotos, stockSrc, type StockKey } from '../data/stock';
+interface Props { href: string; chip: string; title: string; tone: string; photo?: 'workshop'; note?: string; wide?: boolean; stock?: StockKey }
+const { href, chip, title, tone, photo, note, wide = false, stock } = Astro.props;
+const sp = stock ? stockPhotos[stock] : undefined;
 ---
 <a class:list={['scard', { 'scard--wide': wide }]} href={href}>
   {photo === 'workshop' && <img src="/images/workshop-900.jpg" alt="" loading="lazy" width="900" height="600" style="object-position: 62% 50%" />}
+  {sp && <img src={stockSrc(sp, 900)} alt="" loading="lazy" style={sp.position ? `object-position: ${sp.position}` : undefined} />}
   <div class="scard__shade"></div>
   <div class="scard__top">
     <span class="scard__chip label">{chip}</span>
     <span class="scard__arrow"><Icon name="arrow" /></span>
   </div>
-  {note && !photo && <span class="scard__note">Photo to come: {note}</span>}
+  {stock ? <StockCredit name={stock} plain class="scard__note" /> : note && !photo && <span class="scard__note">Photo to come: {note}</span>}
   <h3>{title} <span>{tone}</span></h3>
 </a>

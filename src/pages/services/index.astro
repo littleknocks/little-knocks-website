@@ -25,6 +25,7 @@ const faq = [
   { q: 'Is the repair guaranteed?', a: "Yes. Our workmanship has a lifetime guarantee, and new parts carry the manufacturer's warranty. The guarantee doesn't cover new accidents, misuse or normal wear and tear." },
   { q: 'Do I need to leave my car with you for the quote?', a: '[Answer from the office]' },
 ];
+import StockFigure from '../../components/StockFigure.astro';
 ---
 <Base title="Smash repairs and refinishing" current="/services/" headerInHero description="Panel beating, bumpers, paint and refinishing on all makes, privately or through your insurer.">
   <PageHero current="/services/" photo="workshop" label="Smash repairs and refinishing" title="Panels, bumpers and paint," tone="done right." text="From a scuffed bumper to major collision damage, on all makes and models, privately or through your insurer." />
@@ -44,7 +45,7 @@ const faq = [
 
   <section class="wrap section section--tight-top" style="padding-bottom: 128px">
     <div class="split" style="align-items: center">
-      <div class="split__body" style="order: 0"><div class="ph ph--wide">Photo to come: dent on a door under a light board</div></div>
+      <div class="split__body" style="order: 0"><StockFigure name="dent" /></div>
       <div class="split__intro">
         <span class="label muted">Small dents</span>
         <h2 class="h2">Paintless dent repair</h2>

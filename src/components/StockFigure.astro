@@ -1,0 +1,11 @@
+---
+import StockCredit from './StockCredit.astro';
+import { stock, stockSrc, stockSrcset, type StockKey } from '../data/stock';
+interface Props { name: StockKey; sizes?: string }
+const { name, sizes = '(max-width: 760px) 100vw, 50vw' } = Astro.props;
+const s = stock[name];
+---
+<figure class="stock-fig">
+  <img src={stockSrc(s, 1080)} srcset={stockSrcset(s)} sizes={sizes} alt={s.alt} loading="lazy" style={s.position ? `object-position: ${s.position}` : undefined} />
+  <figcaption><StockCredit name={name} /></figcaption>
+</figure>
