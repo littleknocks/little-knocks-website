@@ -175,13 +175,13 @@ a { color: inherit; }
 .scard { position: relative; aspect-ratio: 3 / 4; border-radius: var(--radius-md); overflow: hidden; background: var(--placeholder); color: var(--white); display: flex; flex-direction: column; justify-content: space-between; padding: 24px; text-decoration: none; }
 .scard--wide { aspect-ratio: 4 / 5; }
 .scard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* Even tint over the whole photo, then dark behind the headline (which starts about 60% down). Checked against the brightest stand-ins: white text 8:1 or better, grey tone 4.5:1 or better. */
-.scard__shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20, 28, 64, 0.2) 0%, rgba(20, 28, 64, 0.35) 32%, rgba(20, 28, 64, 0.84) 58%, rgba(20, 28, 64, 0.95) 100%); }
+/* Light tint over the photo, dark only behind the title block (measured from the bottom, so it stays low on every card size). */
+.scard__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 28, 64, 0.95) 0, rgba(20, 28, 64, 0.86) 150px, rgba(20, 28, 64, 0.2) 240px, rgba(20, 28, 64, 0.1) 100%); }
 .scard__top, .scard h3, .scard__note { position: relative; }
 .scard__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .scard__chip { min-height: 36px; padding: 0 16px; border-radius: var(--radius-pill); background: rgba(20, 28, 64, 0.7); display: inline-flex; align-items: center; }
 .scard__arrow { width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--white); color: var(--navy); display: inline-flex; align-items: center; justify-content: center; flex: none; }
-.scard h3 { font-size: 28px; line-height: 1.15; font-weight: 500; letter-spacing: -0.015em; min-height: calc(3 * 1.15em); margin-bottom: 10px; } /* three lines tall, so every title starts at the same height */
+.scard h3 { font-size: clamp(22px, 1.95vw, 28px); line-height: 1.15; font-weight: 500; letter-spacing: -0.015em; min-height: calc(3 * 1.15em); margin-bottom: 10px; } /* three lines tall, so every title starts at the same height */
 .scard h3 span { color: var(--white); }
 .scard__note { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
 .scard:hover .scard__arrow { background: var(--fill-subtle); }
