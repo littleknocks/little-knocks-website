@@ -70,6 +70,13 @@ a { color: inherit; }
 .status__main { font-weight: 500; }
 .status__rule { width: 1px; height: 14px; background: #dde1e8; }
 @media (max-width: 760px) { .status { font-size: 13px; } .status__rule, .status__extra { display: none; } }
+/* Status strip is the inverse of the header: light grey above the navy header,
+   navy above the white header (pages with a hero photo). */
+.status { background: var(--fill-subtle); border-bottom: 1px solid var(--line); }
+body:has(.site-header--light) .status { background: var(--navy); color: var(--white); border-bottom-color: var(--navy); }
+body:has(.site-header--light) .status__dot { background: var(--white); }
+body:has(.site-header--light) .status__rule { background: var(--line-on-navy); }
+body:has(.site-header--light) .status .muted { color: var(--on-navy-muted); }
 
 /* ---------- Buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: var(--radius-pill); border: 1px solid transparent; font: 600 16px/1 var(--font-sans); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; }
