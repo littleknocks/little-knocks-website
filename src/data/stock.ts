@@ -11,13 +11,13 @@ export const stock = {
   workshopBusy: { id: 'K5624F8cipE', base: U + 'photo-1702146713858-8e7d1cc29fe8', name: 'Tahamie Farooqui', user: 'tami171091', alt: 'A busy repair workshop' },
   workshopLifts: { id: 'kEOhAXRX4zg', base: U + 'photo-1792793176006-a7b35e29c7e1', name: 'Mustafa Sheikhmouss', user: 'xalo_mustafa', alt: 'A workshop with rows of car lifts' },
   serviceBay: { id: 'VdXnpwrp1qc', base: U + 'photo-1767681092416-bccf9410bda4', name: 'Winston Chen', user: 'winstonchen', alt: 'Cars being repaired in a workshop' },
-  scratched: { id: '4gxI7gj0l2s', base: U + 'photo-1684413770726-4ce2b66c3ab0', name: 'Volodymyr Dobrovolskyy', user: 'vladimir_d', alt: 'Damaged paintwork on a white car' },
+  scratched: { id: 'CsZjHjFN3N8', base: U + 'photo-1708805282706-f44730b7e527', name: 'Zac Nielson', user: 'zacherynielson', alt: 'A technician polishing a car\'s paintwork in a workshop' },
   evPlug: { id: '2jRNVr0ac7s', base: U + 'photo-1704475336842-0ab3798abf0e', name: 'Zaptec', user: 'zaptec', alt: 'A charging cable being plugged into an electric car' },
   evCable: { id: 'xJLsHl0hIik', base: U + 'photo-1593941707874-ef25b8b4a92b', name: 'CHUTTERSNAP', user: 'chuttersnap', alt: 'A charging cable plugged into an electric car' },
   dent: { id: '15gEIt-TsmY', base: U + 'photo-1654027197679-84c14708d5de', name: 'Nick Pyl', user: 'nickphyl', alt: 'A dented front bumper', position: '50% 60%' },
   masked: { id: 'tBaM1JuJCKA', base: U + 'photo-1512080482556-ea648017576c', name: 'whereslugo', user: 'whereslugo', alt: 'A car masked up for painting' },
-  lot: { id: '1h491Giz9CU', base: U + 'photo-1770319942638-a5989632f2ad', name: 'Rob Dean', user: 'robhdean', alt: 'Rows of new cars in a dealership yard' },
-  dealer: { id: 'aWAGgpm3UGI', base: U + 'photo-1791093283904-83c9045547fd', name: 'Vaughan Willis', user: 'vagawi', alt: 'A row of cars at a dealership' },
+  lot: { id: 'xCm3FGX8lb8', base: U + 'photo-1630165356623-266076eaceb6', name: 'Sara Kurfeß', user: 'stereophototyp', alt: 'A row of parked cars' },
+  dealer: { id: 'xCm3FGX8lb8', base: U + 'photo-1630165356623-266076eaceb6', name: 'Sara Kurfeß', user: 'stereophototyp', alt: 'A row of parked cars' },
 } satisfies Record<string, Stock>;
 
 export type StockKey = keyof typeof stock;
