@@ -4,7 +4,7 @@ The full style guide lives in the Little Knocks Style Guide. This file records t
 
 ## Locked decisions
 
-- **Colour:** stark white pages, the logo's navy (#1E2A5C) for type and a few dark blocks, greys for secondary text. Red (#D7262E) is for Book a quote and form submit buttons only. No off-white, no gradients on surfaces, no second accent.
+- **Colour:** stark white pages, the logo's navy (#1E2A5C) for type and a few dark blocks, greys for secondary text. Red (#D7262E) is for Book a quote and form submit buttons, plus the status line text at the top of every page. No off-white, no gradients on surfaces, no second accent.
 - **Type:** one family, Inter Tight. Headlines are large, tight and weight 500. Body text is 17px minimum.
 - **Two-tone headlines:** a headline may end with a phrase in grey (the `.tone` class). No italics.
 - **Spaced-capital labels:** kept on purpose, used sparingly. They echo "ACCIDENT REPAIR CENTRE" in the logo. Four words at most.
