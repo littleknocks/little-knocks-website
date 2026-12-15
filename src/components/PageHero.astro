@@ -21,7 +21,7 @@ interface Props {
   /** A stand-in Unsplash photo, until the real one is shot. */
   stock?: StockKey;
 }
-const { variant = 'page', current, label, title, tone, text, photo, note, logo = false, lightHeader = false, stock } = Astro.props;
+const { variant = 'page', current, label, title, tone, text, photo, note, logo = false, lightHeader = true, stock } = Astro.props;
 const sp = stock ? stockPhotos[stock] : undefined;
 ---
 <section class:list={['hero', `hero--${variant}`, 'frame', 'on-dark']}>

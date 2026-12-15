@@ -2,7 +2,8 @@
 import Icon from './Icon.astro';
 import { nav, services, status, bookHref } from '../data/site';
 interface Props { current?: string; deep?: boolean; light?: boolean }
-const { current, deep = false, light = false } = Astro.props;
+// White bar on every page. `light={false}` brings back the navy bar.
+const { current, deep = false, light = true } = Astro.props;
 const isCurrent = (href: string) => current === href;
 ---
 <header class:list={['site-header', { 'on-dark': !light, 'site-header--deep': deep, 'site-header--light': light }]}>
@@ -38,7 +39,6 @@ const isCurrent = (href: string) => current === href;
     <div class="menu__foot">
       <span class="menu__status">{status.short}</span>
       <a class="btn btn--primary btn--lg" href={bookHref}>Book a quote <Icon name="arrow" /></a>
-      <span class="menu__existing">Repair in progress? <a class="link" href="/find-us/#existing">Check in here</a></span>
     </div>
   </div>
 </dialog>
