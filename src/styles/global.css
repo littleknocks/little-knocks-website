@@ -92,7 +92,7 @@ a { color: inherit; }
 .site-header--deep { background: var(--navy-deep); }
 .site-header__logo { display: flex; }
 .site-header__logo img { height: 28px; width: auto; }
-.site-header__nav { display: flex; gap: 32px; font-size: 15px; font-weight: 500; }
+.site-header__nav { display: flex; gap: 30px; font-size: 16.5px; font-weight: 600; letter-spacing: -0.005em; }
 .site-header__nav a { color: var(--white); text-decoration: none; }
 .site-header__nav a:hover, .site-header__nav a[aria-current] { color: var(--on-navy-muted); }
 .site-header--light { background: var(--white); color: var(--navy); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(20, 28, 64, 0.06); }
