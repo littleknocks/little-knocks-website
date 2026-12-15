@@ -175,7 +175,8 @@ a { color: inherit; }
 .scard { position: relative; aspect-ratio: 3 / 4; border-radius: var(--radius-md); overflow: hidden; background: var(--placeholder); color: var(--white); display: flex; flex-direction: column; justify-content: space-between; padding: 24px; text-decoration: none; }
 .scard--wide { aspect-ratio: 4 / 5; }
 .scard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.scard__shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20, 28, 64, 0) 40%, rgba(20, 28, 64, 0.88) 100%); }
+/* Even tint over the whole photo, then dark behind the headline (which starts about 60% down). Checked against the brightest stand-ins: white text 8:1 or better, grey tone 4.5:1 or better. */
+.scard__shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20, 28, 64, 0.2) 0%, rgba(20, 28, 64, 0.35) 32%, rgba(20, 28, 64, 0.84) 58%, rgba(20, 28, 64, 0.95) 100%); }
 .scard__top, .scard h3, .scard__note { position: relative; }
 .scard__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .scard__chip { min-height: 36px; padding: 0 16px; border-radius: var(--radius-pill); background: rgba(20, 28, 64, 0.7); display: inline-flex; align-items: center; }
@@ -243,7 +244,7 @@ a { color: inherit; }
 /* ---------- Picture placeholders ---------- */
 .stock-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .hero__note.stock-credit { text-transform: none; letter-spacing: 0; font-size: 12px; }
-.scard__note.stock-credit { position: absolute; left: 24px; right: 24px; bottom: 8px; text-transform: none; letter-spacing: 0; font-size: 10px; line-height: 1.3; color: rgba(255, 255, 255, 0.55); }
+.scard__note.stock-credit { position: absolute; left: 24px; right: 24px; bottom: 8px; text-transform: none; letter-spacing: 0; font-size: 10px; line-height: 1.3; color: rgba(255, 255, 255, 0.75); }
 .scard:has(.stock-credit) h3 { margin-bottom: 10px; }
 .stock-fig { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .stock-fig img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-md); background: var(--placeholder-light); }
