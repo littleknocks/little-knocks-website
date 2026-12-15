@@ -13,29 +13,45 @@ import { business, status } from '../data/site';
         <h1 class="display">Find our<br /><span class="tone">new workshop.</span></h1>
         <p style="font-size: 24px; line-height: 1.35; font-weight: 500">{business.address[0]}<br />{business.address[1]}</p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px">
-          <a class="btn btn--on-dark" href="#">Open in Google Maps</a>
-          <a class="btn btn--on-dark" href="#">Apple Maps</a>
+          <a class="btn btn--on-dark" href={business.maps.google} target="_blank" rel="noopener">Open in Google Maps</a>
+          <a class="btn btn--on-dark" href={business.maps.apple} target="_blank" rel="noopener">Apple Maps</a>
         </div>
       </div>
       <figure style="flex: 7 1 480px">
-        <svg role="img" aria-label="Map sketch showing the workshop entrance off [side street]" viewBox="0 0 640 440" style="display: block; width: 100%; height: auto">
+        <svg role="img" aria-label="Map sketch: 10 Unley Street is on the north side of Unley Street, between Pinacle Street and Aldinga Street, one block south of Kremzow Road" viewBox="0 0 640 440" style="display: block; width: 100%; height: auto">
           <rect x="0" y="0" width="640" height="440" rx="16" fill="#141c40" />
-          <path d="M0 300 C 180 290, 300 330, 640 280" fill="none" stroke="#36437a" stroke-width="40" />
-          <path d="M0 300 C 180 290, 300 330, 640 280" fill="none" stroke="#b6bcd1" stroke-width="1.5" stroke-dasharray="10 10" />
-          <path d="M420 0 L 400 440" fill="none" stroke="#36437a" stroke-width="28" />
-          <path d="M120 0 L 140 300" fill="none" stroke="#36437a" stroke-width="16" />
-          <rect x="180" y="110" width="170" height="120" rx="10" fill="none" stroke="#b6bcd1" stroke-width="1.5" />
-          <rect x="460" y="60" width="130" height="150" rx="10" fill="none" stroke="#36437a" stroke-width="1.5" />
-          <rect x="460" y="330" width="150" height="80" rx="10" fill="none" stroke="#36437a" stroke-width="1.5" />
-          <path d="M265 230 L 265 292" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 6" />
-          <rect x="226" y="140" width="78" height="56" rx="28" fill="#ffffff" />
-          <text x="265" y="176" text-anchor="middle" font-family="Inter Tight Variable, sans-serif" font-size="22" font-weight="600" fill="#1e2a5c">LK</text>
-          <text x="24" y="270" font-family="Inter Tight Variable, sans-serif" font-size="13" font-weight="500" letter-spacing="2" fill="#b6bcd1">[MAIN ROAD]</text>
-          <text x="276" y="262" font-family="Inter Tight Variable, sans-serif" font-size="13" font-weight="500" letter-spacing="2" fill="#ffffff">ENTRY OFF [SIDE STREET]</text>
-          <path d="M580 40 l 10 -22 l 10 22 z" fill="#b6bcd1" />
-          <text x="590" y="58" text-anchor="middle" font-family="Inter Tight Variable, sans-serif" font-size="12" font-weight="600" fill="#b6bcd1">N</text>
+          <g fill="none" stroke="#36437a" stroke-linecap="butt">
+            <path d="M0 92 L640 150" stroke-width="30" />
+            <path d="M528 0 L520 440" stroke-width="30" />
+            <path d="M120 96 L120 440" stroke-width="14" />
+            <path d="M332 115 L332 440" stroke-width="14" />
+            <path d="M0 382 L520 382" stroke-width="14" />
+            <path d="M120 262 L332 262" stroke-width="14" stroke="#4a5891" />
+          </g>
+          <path d="M0 92 L640 150" fill="none" stroke="#b6bcd1" stroke-width="1.5" stroke-dasharray="10 10" />
+          <path d="M528 0 L520 440" fill="none" stroke="#b6bcd1" stroke-width="1.5" stroke-dasharray="10 10" />
+          <g fill="none" stroke="#36437a" stroke-width="1.5">
+            <rect x="350" y="170" width="150" height="70" rx="8" />
+            <rect x="350" y="290" width="150" height="70" rx="8" />
+            <rect x="140" y="290" width="170" height="70" rx="8" />
+            <rect x="20" y="150" width="80" height="210" rx="8" />
+          </g>
+          <rect x="140" y="140" width="130" height="102" rx="10" fill="none" stroke="#ffffff" stroke-width="1.5" />
+          <path d="M205 242 L205 256" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 4" />
+          <rect x="166" y="163" width="78" height="56" rx="28" fill="#ffffff" />
+          <text x="205" y="199" text-anchor="middle" font-family="Inter Tight Variable, sans-serif" font-size="22" font-weight="600" fill="#1e2a5c">LK</text>
+          <g font-family="Inter Tight Variable, sans-serif" font-size="12" font-weight="500" letter-spacing="2" fill="#b6bcd1">
+            <text transform="translate(150 98) rotate(5.2)">KREMZOW RD</text>
+            <text transform="translate(548 300) rotate(-90)">LEITCHS RD</text>
+            <text transform="translate(106 430) rotate(-90)">PINACLE ST</text>
+            <text transform="translate(318 430) rotate(-90)">ALDINGA ST</text>
+            <text x="140" y="410">STRATHWYN ST</text>
+          </g>
+          <text x="226" y="286" text-anchor="middle" font-family="Inter Tight Variable, sans-serif" font-size="13" font-weight="600" letter-spacing="2" fill="#ffffff">UNLEY ST</text>
+          <path d="M600 32 l10 -22 l10 22 z" fill="#b6bcd1" />
+          <text x="610" y="50" text-anchor="middle" font-family="Inter Tight Variable, sans-serif" font-size="12" font-weight="600" fill="#b6bcd1">N</text>
         </svg>
-        <figcaption class="tone" style="margin-top: 10px; font-size: 13px">Location sketch, redrawn once the new address and entry are confirmed.</figcaption>
+        <figcaption class="tone" style="margin-top: 10px; font-size: 13px">Off Kremzow Road, via Pinacle Street or Aldinga Street.</figcaption>
       </figure>
     </div>
   </section>
@@ -43,7 +59,7 @@ import { business, status } from '../data/site';
   <section class="wrap" style="padding-top: 48px">
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 24px 0; border-block: 1px solid var(--navy)">
       <span class="label">Notice</span>
-      <span style="font-size: 19px; font-weight: 500">We move in [Month] 2027. Until then, we're still at Unit 2/232 Leitchs Road, Brendale.</span>
+      <span style="font-size: 19px; font-weight: 500">We're moving to 10 Unley Street on {business.moveDate}, a few streets from our current workshop. Until we close for the holidays on 18 December, we're still at {business.oldAddress}.</span>
     </div>
   </section>
 
@@ -70,7 +86,7 @@ import { business, status } from '../data/site';
         <a class="btn btn--primary btn--lg" href="/book-a-quote/" data-hide-bookbar>Book a quote <Icon name="arrow" /></a>
         <p id="existing" class="body-sm muted">Repair in progress? <a class="link" href="#">Check in here</a> [what this link does is still to be decided]</p>
       </div>
-      <div class="split__body"><div class="ph ph--wide">Map: Google Maps embed, greyscale style</div></div>
+      <div class="split__body"><iframe class="map-embed" src={business.maps.embed} title="Map showing 10 Unley Street, Brendale" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     </div>
   </section>
 </Base>
@@ -79,5 +95,6 @@ import { business, status } from '../data/site';
   .findus { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 48px; padding: 32px 48px 56px; }
   .hours { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
   .hours dt { color: var(--text-muted); }
+  .map-embed { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: var(--radius-md); filter: grayscale(1) contrast(1.05); background: var(--fill-subtle); }
   @media (max-width: 760px) { .findus { padding: 24px 20px 28px; } }
 </style>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Closing from '../components/Closing.astro';
+import { awards as awardList } from '../data/site';
 
 const values = [
   { t: '[Value one]', d: '[What it means in the workshop, in one sentence]' },
@@ -12,10 +13,10 @@ const values = [
 const workshop = [
   { n: '[Size]', d: 'of workshop floor' },
   { n: '[Booths]', d: '[Booth and equipment detail]' },
-  { n: '[Month] 2027', d: 'opening at [new address]' },
+  { n: 'January 2027', d: 'opening at 10 Unley Street, Brendale' },
 ];
 const awards = [
-  { t: '[Award name] 2025', d: '[What it recognises]', link: true },
+  ...awardList.map((a) => ({ t: `Best Smash Repairer in Moreton Bay ${a.year}`, d: 'Quality Business Awards. Only businesses with an overall quality score of 95% or more across customer review sites are eligible.', href: a.href })),
   { t: 'City & Guilds qualified', d: "Scott's paint spraying qualifications, earned alongside his VW Audi apprenticeship." },
   { t: 'Lifetime workmanship guarantee', d: 'On every repair we do.' },
   { t: '[Manufacturer approvals]', d: '[Only if they come with the dealership contract]' },
@@ -65,18 +66,18 @@ const awards = [
     </div>
   </section>
 
-  <section class="wrap section" style="padding-top: 128px">
+  <section id="awards" class="wrap section" style="padding-top: 128px; scroll-margin-top: 16px">
     <div class="split">
       <div class="split__intro" style="gap: 24px">
         <h2 class="h2">Awards and qualifications</h2>
-        <div class="award" role="img" aria-label="Winner, award name 2025">
+        <div class="award" role="img" aria-label="Winner, Best Smash Repairer in Moreton Bay, 2025 and 2026">
           <svg width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M18 42C6 36 2 22 8 4" /><path d="M7 10c-3-1-5-3-5-6 3 0 5 2 5 6zM5 18c-3 0-5-2-5-5 3 0 5 2 5 5zM5 26c-3 1-5-1-6-4 3-1 5 1 6 4zM8 34c-3 1-5 0-6-3 3-1 5 0 6 3z" /></svg>
-          <span class="stack label" style="gap: 4px"><span>Winner</span><span class="muted">[Award name] 2025</span></span>
+          <span class="stack label" style="gap: 4px"><span>Winner</span><span class="muted">Best Smash Repairer, Moreton Bay 2025 and 2026</span></span>
           <svg width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="transform: scaleX(-1)"><path d="M18 42C6 36 2 22 8 4" /><path d="M7 10c-3-1-5-3-5-6 3 0 5 2 5 6zM5 18c-3 0-5-2-5-5 3 0 5 2 5 5zM5 26c-3 1-5-1-6-4 3-1 5 1 6 4zM8 34c-3 1-5 0-6-3 3-1 5 0 6 3z" /></svg>
         </div>
       </div>
       <div class="split__body rows">
-        {awards.map((r) => <div class="row"><h3 class="h3">{r.t}</h3><p>{r.d}{r.link && <> <a class="link" href="#">View certificate</a></>}</p></div>)}
+        {awards.map((r) => <div class="row"><h3 class="h3">{r.t}</h3><p>{r.d}{r.href && <> <a class="link" href={r.href} target="_blank" rel="noopener">View award</a></>}</p></div>)}
       </div>
     </div>
   </section>
