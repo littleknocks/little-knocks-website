@@ -2,8 +2,8 @@
 import Icon from './Icon.astro';
 import { nav, services, status, bookHref } from '../data/site';
 interface Props { current?: string; deep?: boolean; light?: boolean }
-// White bar on every page. `light={false}` brings back the navy bar.
-const { current, deep = false, light = true } = Astro.props;
+// Navy bar by default (pages without a hero photo). Pages with a hero photo pass light for the white bar.
+const { current, deep = false, light = false } = Astro.props;
 const isCurrent = (href: string) => current === href;
 ---
 <header class:list={['site-header', { 'on-dark': !light, 'site-header--deep': deep, 'site-header--light': light }]}>

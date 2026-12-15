@@ -9,7 +9,7 @@ interface Props {
   title?: string;
   /** Show the full logo as the headline (home page). */
   logo?: boolean;
-  /** White header bar (home page). */
+  /** White header bar. Defaults to white when the hero has a photo, navy when it doesn't. */
   lightHeader?: boolean;
   /** Second, grey half of a two-tone headline. */
   tone?: string;
@@ -21,7 +21,7 @@ interface Props {
   /** A stand-in Unsplash photo, until the real one is shot. */
   stock?: StockKey;
 }
-const { variant = 'page', current, label, title, tone, text, photo, note, logo = false, lightHeader = true, stock } = Astro.props;
+const { variant = 'page', current, label, title, tone, text, photo, note, logo = false, lightHeader, stock } = Astro.props;
 const sp = stock ? stockPhotos[stock] : undefined;
 ---
 <section class:list={['hero', `hero--${variant}`, 'frame', 'on-dark']}>
@@ -30,7 +30,7 @@ const sp = stock ? stockPhotos[stock] : undefined;
   )}
   {sp && <img class="hero__media" src={stockSrc(sp, 1600)} srcset={stockSrcset(sp)} sizes="100vw" alt="" fetchpriority="high" style={sp.position ? `object-position: ${sp.position}` : undefined} />}
   <div class:list={['hero__shade', { 'hero__shade--bottom': !photo && !sp }]}></div>
-  <Header current={current} light={lightHeader} />
+  <Header current={current} light={lightHeader ?? Boolean(photo || stock)} />
   <div class="hero__body">
     {label && <span class="label muted">{label}</span>}
     {logo ? (

@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Icon from '../components/Icon.astro';
 import { business, status } from '../data/site';
+import Closing from '../components/Closing.astro';
 ---
 <Base title="Find us" current="/find-us/" headerInHero description="Find the new Little Knocks workshop in Brendale: address, opening hours and parking.">
   <section class="hero frame on-dark" style="background: var(--navy)">
-    <Header current="/find-us/" />
+    <Header current="/find-us/" deep />
     <div class="findus">
       <div class="stack" style="gap: 22px; align-items: flex-start; flex: 5 1 360px">
         <span class="label muted">Find us</span>
@@ -17,39 +17,8 @@ import { business, status } from '../data/site';
           <a class="btn btn--on-dark" href={business.maps.apple} target="_blank" rel="noopener">Apple Maps</a>
         </div>
       </div>
-      <figure style="flex: 7 1 480px">
-        <svg role="img" aria-label="Map sketch: 10 Unley Street is on the north side of Unley Street near Pinacle Street, one block south of Kremzow Road, west of Leitchs Road" viewBox="0 0 640 440" style="display: block; width: 100%; height: auto">
-          <rect x="0" y="0" width="640" height="440" rx="16" fill="#141c40" />
-          <!-- Grid: Kremzow Rd centre y = 80 + 0.0875x (30 wide). Leitchs Rd x = 540 (30). Pinacle St x = 120, Aldinga St x = 330, Unley St y = 262, Strathwyn St y = 380 (14 wide). Blocks sit 14 in from every road edge. -->
-          <g fill="none" stroke="#36437a">
-            <path d="M120 96 V440 M330 114 V440 M0 380 H540" stroke-width="14" />
-            <path d="M120 262 H330" stroke-width="14" stroke="#4a5891" />
-            <path d="M0 80 L640 136 M540 0 V440" stroke-width="30" />
-          </g>
-          <path d="M0 80 L640 136 M540 0 V440" fill="none" stroke="#b6bcd1" stroke-width="1.5" stroke-dasharray="10 10" />
-          <g fill="none" stroke="#36437a" stroke-width="1.5">
-            <path d="M14 118 L99 125 V359 H14 Z" stroke-linejoin="round" />
-            <path d="M259 137 L309 141 V241 H259 Z" stroke-linejoin="round" />
-            <rect x="141" y="297" width="168" height="62" rx="2" />
-            <path d="M351 145 L511 159 V242 H351 Z" stroke-linejoin="round" />
-            <rect x="351" y="283" width="160" height="76" rx="2" />
-          </g>
-          <path d="M141 134 L245 143 V241 H141 Z" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
-          <path d="M193 242 V255" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 3" />
-          <rect x="154" y="162" width="78" height="56" rx="28" fill="#ffffff" />
-          <text x="193" y="198" text-anchor="middle" font-family="Inter Tight Variable, sans-serif" font-size="22" font-weight="600" fill="#1e2a5c">LK</text>
-          <g font-family="Inter Tight Variable, sans-serif" font-size="12" font-weight="500" letter-spacing="2" fill="#b6bcd1">
-            <text transform="translate(150 71) rotate(5)">KREMZOW RD</text>
-            <text transform="translate(572 236) rotate(90)">LEITCHS RD</text>
-            <text transform="translate(137 366) rotate(-90)">PINACLE ST</text>
-            <text transform="translate(347 368) rotate(-90)">ALDINGA ST</text>
-            <text x="150" y="410">STRATHWYN ST</text>
-          </g>
-          <text x="225" y="288" text-anchor="middle" font-family="Inter Tight Variable, sans-serif" font-size="13" font-weight="600" letter-spacing="2" fill="#ffffff">UNLEY ST</text>
-          <path d="M600 34 l10 -22 l10 22 z" fill="#b6bcd1" />
-          <text x="610" y="52" text-anchor="middle" font-family="Inter Tight Variable, sans-serif" font-size="12" font-weight="600" fill="#b6bcd1">N</text>
-        </svg>
-        <figcaption class="tone" style="margin-top: 10px; font-size: 13px">Off Kremzow Road, via Pinacle Street or Aldinga Street.</figcaption>
+      <figure style="flex: 7 1 480px; margin: 0">
+        <iframe class="map-embed map-embed--hero" src={business.maps.embed} title="Map showing 10 Unley Street, Brendale" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </figure>
     </div>
   </section>
@@ -76,22 +45,13 @@ import { business, status } from '../data/site';
     </div>
   </section>
 
-  <section class="wrap section section--tight-top" style="padding-bottom: 128px">
-    <div class="split" style="align-items: center">
-      <div class="split__intro" style="gap: 20px">
-        <h2 class="h2">Need a quote? <span class="tone">Book online.</span></h2>
-        <p class="muted">Quotes are by appointment, so there's no need to call. Pick a time that suits and bring the car in.</p>
-        <a class="btn btn--primary btn--lg" href="/book-a-quote/" data-hide-bookbar>Book a quote <Icon name="arrow" /></a>
-      </div>
-      <div class="split__body"><iframe class="map-embed" src={business.maps.embed} title="Map showing 10 Unley Street, Brendale" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-    </div>
-  </section>
+  <Closing title="Need a quote?" tone="Book online." />
 </Base>
 
 <style>
   .findus { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 48px; padding: 32px 48px 56px; }
   .hours { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
   .hours dt { color: var(--text-muted); }
-  .map-embed { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: var(--radius-md); filter: grayscale(1) contrast(1.05); background: var(--fill-subtle); }
+  .map-embed { display: block; width: 100%; aspect-ratio: 16 / 11; border: 0; border-radius: var(--radius-md); filter: grayscale(1) contrast(1.05); background: var(--fill-subtle); }
   @media (max-width: 760px) { .findus { padding: 24px 20px 28px; } }
 </style>
