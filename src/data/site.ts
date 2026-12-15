@@ -23,6 +23,12 @@ export const services = [
   { label: 'EV repairs', href: '/services/ev/' },
 ];
 
+// Google Business Profile. The place ID can be stored (Google's caching rules exempt it).
+export const google = {
+  placeId: '',
+  query: 'Little Knocks Accident Repair Centre Brendale',
+};
+
 export const business = {
   name: 'Little Knocks Accident Repair Centre',
   address: ['[New address]', 'Brendale QLD 4500'],

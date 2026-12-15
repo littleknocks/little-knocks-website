@@ -6,6 +6,7 @@ import Steps from '../components/Steps.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import Closing from '../components/Closing.astro';
 import Icon from '../components/Icon.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
 import { guides, guideHref } from '../data/resources';
 
 const steps = [
@@ -22,11 +23,6 @@ const standards = [
   { t: 'No surprises', d: 'If the scope or price changes once work starts, we tell you before we go any further.' },
 ];
 // Stand-ins for the live Google feed.
-const reviews = [
-  { q: 'Extremely good customer service. Little Knocks went above and beyond to complete works in a very short time.', n: 'Harley Boyd' },
-  { q: 'Great people; great work; great prices! A truly honest owner, am very happy with the work.', n: 'Steve Pulvernis' },
-  { q: 'High quality work, great service and good price. Highly recommended.', n: 'Alexander Kayrin' },
-];
 const featured = [guides[0], guides[1], guides[4]];
 ---
 <Base title="Home" headerInHero>
@@ -35,7 +31,7 @@ const featured = [guides[0], guides[1], guides[4]];
   </PageHero>
 
   <div class="trust">
-    <span><span class="trust__num">4.9</span><span class="muted">from 156 Google reviews</span></span>
+    <a class="trust__google" href="#reviews"><span class="trust__num" data-g-rating></span><span class="muted" data-g-count data-g-from>Reviews on Google</span></a>
     <span class="trust__rule" aria-hidden="true"></span>
     <span style="font-weight: 500">Lifetime workmanship guarantee</span>
     <span class="trust__rule" aria-hidden="true"></span>
@@ -80,24 +76,7 @@ const featured = [guides[0], guides[1], guides[4]];
     </div>
   </section>
 
-  <section class="wrap section--ruled section--snug stack" style="gap: 48px; padding-bottom: var(--section-space)">
-    <div class="head-row">
-      <h2 class="h2">What customers say</h2>
-      <p style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; font-size: 15px; max-width: none">
-        <span style="font-size: 22px; font-weight: 600">4.9</span><span class="muted">156 Google reviews</span>
-        <a class="link" href="#">Read them on Google</a>
-      </p>
-    </div>
-    <div class="reviews">
-      {reviews.map((r) => (
-        <figure class="review">
-          <span class="stars" role="img" aria-label="5 out of 5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" />)}</span>
-          <blockquote>"{r.q}"</blockquote>
-          <figcaption>{r.n}, on Google</figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
+  <GoogleReviews />
 
   <section class="photo-band frame on-dark">
     <div class="photo-band__shade"></div>
