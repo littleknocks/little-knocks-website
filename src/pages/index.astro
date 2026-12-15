@@ -26,16 +26,16 @@ const standards = [
 const featured = [guides[0], guides[1], guides[4]];
 ---
 <Base title="Home" headerInHero>
-  <PageHero variant="home" photo="workshop" logo text="Accident repairs from our Brendale workshop in North Brisbane, backed by a lifetime workmanship guarantee." note="Photo for now, video to come">
+  <PageHero variant="home" photo="workshop" logo lightHeader text="Accident repairs from our Brendale workshop in North Brisbane, backed by a lifetime workmanship guarantee." note="Photo for now, video to come">
     <a class="btn btn--primary btn--lg" href="/book-a-quote/">Book a quote <Icon name="arrow" /></a>
   </PageHero>
 
   <div class="trust">
-    <a class="trust__google" href="#reviews"><span class="trust__num" data-g-rating></span><span class="muted" data-g-count data-g-from>Reviews on Google</span></a>
+    <a class="trust__google trust__item" href="#reviews"><span class="trust__stars" role="img" aria-label="5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={15} />)}</span><span class="muted" data-g-count>161 Google reviews</span></a>
     <span class="trust__rule" aria-hidden="true"></span>
     <span style="font-weight: 500">Lifetime workmanship guarantee</span>
     <span class="trust__rule" aria-hidden="true"></span>
-    <a class="trust__google" href="/about/#awards" style="font-weight: 500">Best Smash Repairer, Moreton Bay 2025 and 2026</a>
+    <a class="trust__google trust__item" href="/about/#awards" style="font-weight: 500"><Icon name="medal" size={20} class="trust__medal" />Best Smash Repairer, Moreton Bay 2025 and 2026</a>
     <span class="trust__rule" aria-hidden="true"></span>
     <span class="muted">All makes, including European and EV</span>
   </div>

@@ -1,13 +1,13 @@
 ---
 import Icon from './Icon.astro';
 import { nav, services, status, bookHref } from '../data/site';
-interface Props { current?: string; deep?: boolean }
-const { current, deep = false } = Astro.props;
+interface Props { current?: string; deep?: boolean; light?: boolean }
+const { current, deep = false, light = false } = Astro.props;
 const isCurrent = (href: string) => current === href;
 ---
-<header class:list={['site-header', 'on-dark', { 'site-header--deep': deep }]}>
+<header class:list={['site-header', { 'on-dark': !light, 'site-header--deep': deep, 'site-header--light': light }]}>
   <a class="site-header__logo" href="/" aria-label="Little Knocks home">
-    <img src="/images/logo-wordmark-reversed.png" alt="Little Knocks Accident Repair Centre" width="843" height="108" />
+    <img src={light ? '/images/logo-wordmark-navy.png' : '/images/logo-wordmark-reversed.png'} alt="Little Knocks Accident Repair Centre" width="843" height="108" />
   </a>
   <nav class="site-header__nav" aria-label="Main">
     {nav.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}

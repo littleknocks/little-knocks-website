@@ -17,6 +17,8 @@
   --success: #1f7a4d;
   --focus: #1e2a5c;
   --photo-shade: rgba(0, 0, 0, 0.58); /* even black overlay on photos, set by contrast */
+  --photo-shade-home: rgba(0, 0, 0, 0.7); /* home hero: darker, so the logo and text read clearly */
+  --gold: #c99a2e;          /* review stars and award medals only */
   --placeholder: #2b3352;   /* stand-in for photos still to be shot */
   --placeholder-light: #dfe2e8;
 
