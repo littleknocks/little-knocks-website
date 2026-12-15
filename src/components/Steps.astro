@@ -1,9 +1,9 @@
 ---
 interface Step { word: string; title: string; text: string; link?: { href: string; label: string } }
-interface Props { items: Step[]; four?: boolean }
-const { items, four = false } = Astro.props;
+interface Props { items: Step[]; four?: boolean; three?: boolean }
+const { items, four = false, three = false } = Astro.props;
 ---
-<ol class:list={['steps', { 'steps--four': four }]}>
+<ol class:list={['steps', { 'steps--four': four, 'steps--three': three }]}>
   {items.map((s, i) => (
     <li class="step">
       <span class="chip-step label"><span>Step {String(i + 1).padStart(2, '0')}</span><span>{s.word}</span></span>

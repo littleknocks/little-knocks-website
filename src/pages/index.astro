@@ -59,15 +59,15 @@ const featured = [guides[0], guides[1], guides[4]];
     </div>
   </section>
 
-  <section class="wrap section stack" style="gap: 48px; padding-top: 128px">
+  <section class="wrap section stack" style="gap: 48px; padding-bottom: var(--ruled-space)">
     <div class="head-row">
       <h2 class="h2">How it works</h2>
       <p class="muted">From checking we're the right fit to driving away.</p>
     </div>
-    <Steps items={steps} />
+    <Steps items={steps} three />
   </section>
 
-  <section class="wrap section section--tight-top">
+  <section class="wrap section--ruled section--snug">
     <div class="split">
       <div class="split__intro">
         <span class="label muted">Our standards</span>
@@ -80,7 +80,7 @@ const featured = [guides[0], guides[1], guides[4]];
     </div>
   </section>
 
-  <section class="wrap section stack" style="gap: 48px; padding-top: 64px">
+  <section class="wrap section--ruled section--snug stack" style="gap: 48px; padding-bottom: var(--section-space)">
     <div class="head-row">
       <h2 class="h2">What customers say</h2>
       <p style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; font-size: 15px; max-width: none">
@@ -111,7 +111,7 @@ const featured = [guides[0], guides[1], guides[4]];
     </div>
   </section>
 
-  <section class="wrap section" style="padding-top: 128px">
+  <section class="wrap section" style="padding-bottom: var(--ruled-space)">
     <div class="split" style="align-items: center">
       <div class="split__intro">
         <span class="label muted">Dealerships and fleets</span>
@@ -123,12 +123,12 @@ const featured = [guides[0], guides[1], guides[4]];
     </div>
   </section>
 
-  <section class="wrap section section--tight-top stack" style="gap: 40px; padding-bottom: 128px">
+  <section class="wrap section--ruled section--snug stack" style="gap: 40px; padding-bottom: var(--section-space)">
     <div class="head-row">
       <h2 class="h2">Resources</h2>
       <a class="link body-sm" href="/resources/">All resources</a>
     </div>
-    <div class="rcards rcards--swipe">
+    <div class="rcards rcards--three rcards--swipe">
       {featured.map((g) => <ResourceCard href={guideHref(g)} topic={g.topic} coverTitle={g.coverTitle} title={g.title} meta={g.meta} ground={g.ground} shape={g.shape} />)}
     </div>
   </section>

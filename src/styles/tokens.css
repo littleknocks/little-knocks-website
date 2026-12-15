@@ -47,6 +47,7 @@
   --gutter: 64px;
   --frame-margin: 16px;
   --section-space: 96px;
+  --ruled-space: 72px;
 }
 
 @media (max-width: 760px) {
@@ -54,6 +55,7 @@
     --gutter: 20px;
     --frame-margin: 12px;
     --section-space: 64px;
+    --ruled-space: 48px;
     --radius-lg: 18px;
   }
 }

@@ -49,6 +49,9 @@ a { color: inherit; }
 .wrap { width: 100%; max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--section-space); }
 .section--tight-top { padding-top: 32px; }
+/* A hairline across the content width at the top of a section, to separate runs of white sections. */
+.section--ruled { padding-top: var(--ruled-space); background: linear-gradient(var(--line), var(--line)) no-repeat center top / calc(100% - 2 * var(--gutter)) 1px; }
+.section--snug { padding-block: var(--ruled-space); }
 .stack { display: flex; flex-direction: column; }
 .frame { margin-inline: var(--frame-margin); border-radius: var(--radius-lg); overflow: hidden; }
 .band { background: var(--navy); color: var(--white); padding-block: var(--section-space); }
@@ -171,7 +174,7 @@ a { color: inherit; }
 .scard__note { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
 .scard:hover .scard__arrow { background: var(--fill-subtle); }
 @media (max-width: 760px) {
-  .cards--swipe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+  .cards--swipe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
   .cards--swipe > * { flex: 0 0 268px; scroll-snap-align: start; }
   .scard { padding: 18px; }
   .scard h3 { font-size: 24px; }
@@ -180,6 +183,7 @@ a { color: inherit; }
 /* ---------- Steps ---------- */
 .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--step-min, 300px), 1fr)); gap: 40px 24px; }
 .steps--four { --step-min: 240px; }
+@media (min-width: 1000px) { .steps--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .step { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid var(--line); }
 .chip-step { align-self: flex-start; display: inline-flex; border-radius: var(--radius-pill); overflow: hidden; }
 .chip-step span { padding: 6px 10px; }
@@ -213,7 +217,7 @@ a { color: inherit; }
 .review figcaption { font-size: 15px; color: var(--text-muted); }
 .stars { display: flex; gap: 3px; }
 @media (max-width: 760px) {
-  .reviews { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+  .reviews { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: 16px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
   .reviews > * { flex: 0 0 290px; scroll-snap-align: start; }
   .review blockquote { font-size: 18px; }
 }
@@ -231,6 +235,7 @@ a { color: inherit; }
 
 /* ---------- Resource covers ---------- */
 .rcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 48px 24px; }
+@media (min-width: 1000px) { .rcards--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .rcard { display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--navy); }
 .rcard[hidden] { display: none; }
 .cover { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-md); overflow: hidden; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; background: var(--fill-subtle); color: var(--navy); }
@@ -242,7 +247,7 @@ a { color: inherit; }
 .rcard__title { font-size: 19px; line-height: 1.35; font-weight: 500; }
 .rcard:hover .rcard__title { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) {
-  .rcards--swipe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+  .rcards--swipe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
   .rcards--swipe > * { flex: 0 0 280px; scroll-snap-align: start; }
   .cover__title { font-size: 22px; }
 }
@@ -292,7 +297,7 @@ textarea.input { padding: 14px 16px; line-height: 1.5; resize: vertical; }
 .drop strong { color: var(--white); font-weight: 500; }
 
 /* ---------- Closing prompt ---------- */
-.closing { margin-inline: var(--frame-margin); padding: 64px 24px 128px; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; }
+.closing { margin-inline: var(--frame-margin); padding: 64px 24px 128px; background: linear-gradient(var(--line), var(--line)) no-repeat center top / calc(100% - 2 * var(--gutter) + 2 * var(--frame-margin)) 1px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; }
 @media (max-width: 760px) { .closing { margin-inline: var(--gutter); padding: 48px 0 72px; gap: 20px; } .closing .btn { width: 100%; } .closing .display { font-size: 36px; } }
 
 /* ---------- Footer ---------- */
