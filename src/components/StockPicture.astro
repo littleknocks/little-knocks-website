@@ -1,0 +1,31 @@
+---
+// A stand-in image. "art" swaps to the tall (4:5) version on phones; "tall" always
+// uses the tall version (service cards); "wide" always uses the wide one.
+import { stock, wideSrc, wideSrcset, tallSrc, tallSrcset, type StockKey } from '../data/stock';
+interface Props {
+  name: StockKey;
+  mode?: 'art' | 'tall' | 'wide';
+  class?: string;
+  sizes?: string;
+  alt?: string;
+  eager?: boolean;
+}
+const { name, mode = 'art', class: cls, sizes = '100vw', alt = '', eager = false } = Astro.props;
+const s = stock[name];
+const useTall = s.tall && mode === 'tall';
+const swap = s.tall && mode === 'art';
+const pos = useTall ? s.tallPosition : s.position;
+---
+<picture>
+  {swap && <source media="(max-width: 760px)" srcset={tallSrcset(s)} sizes={sizes} />}
+  <img
+    class={cls}
+    src={useTall ? tallSrc(s) : wideSrc(s)}
+    srcset={useTall ? tallSrcset(s) : wideSrcset(s)}
+    sizes={sizes}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    style={pos ? `object-position: ${pos}` : undefined}
+  />
+</picture>

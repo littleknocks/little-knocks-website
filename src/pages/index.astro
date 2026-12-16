@@ -26,7 +26,7 @@ const standards = [
 const featured = [guides[0], guides[1], guides[4]];
 import StockCredit from '../components/StockCredit.astro';
 import StockFigure from '../components/StockFigure.astro';
-import { stock, stockSrc, stockSrcset } from '../data/stock';
+import StockPicture from '../components/StockPicture.astro';
 ---
 <Base title="Home" headerInHero>
   <PageHero variant="home" photo="workshop" logo lightHeader text="Accident repairs from our Brendale workshop in North Brisbane, backed by a lifetime workmanship guarantee." note="Photo for now, video to come">
@@ -51,9 +51,9 @@ import { stock, stockSrc, stockSrcset } from '../data/stock';
       </div>
       <div class="cards cards--swipe">
         <ServiceCard href="/services/" chip="Smash repairs" title="Panels, bumpers and paint," tone="done right." photo="workshop" />
-        <ServiceCard href="/services/insurance/" chip="Insurance" title="It's your car." tone="You choose who repairs it." stock="serviceBay" />
-        <ServiceCard href="/services/hail/" chip="Hail" title="Hail damage out," tone="original paint kept." stock="scratched" />
-        <ServiceCard href="/services/ev/" chip="EV repairs" title="Electric vehicles," tone="repaired by trained hands." stock="evPlug" />
+        <ServiceCard href="/services/insurance/" chip="Insurance" title="It's your car." tone="You choose who repairs it." stock="insurance" />
+        <ServiceCard href="/services/hail/" chip="Hail" title="Hail damage out," tone="original paint kept." stock="hail" />
+        <ServiceCard href="/services/ev/" chip="EV repairs" title="Electric vehicles," tone="repaired by trained hands." stock="ev" />
       </div>
     </div>
   </section>
@@ -82,9 +82,9 @@ import { stock, stockSrc, stockSrcset } from '../data/stock';
   <GoogleReviews />
 
   <section class="photo-band frame on-dark">
-    <img class="photo-band__media" src={stockSrc(stock.crew, 1600)} srcset={stockSrcset(stock.crew)} sizes="100vw" alt="" loading="lazy" />
+    <StockPicture name="team" class="photo-band__media" />
     <div class="photo-band__shade"></div>
-    <StockCredit name="crew" class="hero__note" style="top: 20px; bottom: auto" />
+    <StockCredit class="hero__note" style="top: 20px; bottom: auto" />
     <div class="wrap head-row">
       <div class="stack" style="gap: 12px; max-width: 620px">
         <span class="label muted">The team and the new workshop</span>
@@ -102,7 +102,7 @@ import { stock, stockSrc, stockSrcset } from '../data/stock';
         <p class="muted">European vehicle experience, reliable turnaround and clear reporting, kept separate from private bookings.</p>
         <a class="btn btn--outline" href="/dealerships-and-fleets/" style="margin-top: 8px">Trade enquiries</a>
       </div>
-      <div class="split__body"><StockFigure name="dealer" /></div>
+      <div class="split__body"><StockFigure name="fleet" /></div>
     </div>
   </section>
 

@@ -22,10 +22,10 @@ const awards = [
   { t: '[Manufacturer approvals]', d: '[Only if they come with the dealership contract]' },
 ];
 import StockCredit from '../components/StockCredit.astro';
-import { stock, stockSrc, stockSrcset } from '../data/stock';
+import StockPicture from '../components/StockPicture.astro';
 ---
 <Base title="About" current="/about/" headerInHero description="Little Knocks started in 2021 with two people and a high standard. The team has grown since. The standard hasn't changed.">
-  <PageHero current="/about/" label="About Little Knocks" title="Founded on one idea:" tone="do it properly." text="Little Knocks started in 2021 with two people and a high standard. The team has grown since. The standard hasn't changed." note="Photo to come: Scott and Sarah at the new workshop" stock="workshopBusy" />
+  <PageHero current="/about/" label="About Little Knocks" title="Founded on one idea:" tone="do it properly." text="Little Knocks started in 2021 with two people and a high standard. The team has grown since. The standard hasn't changed." note="Photo to come: Scott and Sarah at the new workshop" stock="workshop" />
 
   <section class="wrap section" style="padding-top: 128px">
     <div class="split">
@@ -55,9 +55,9 @@ import { stock, stockSrc, stockSrcset } from '../data/stock';
   </section>
 
   <section class="photo-band frame on-dark" style="min-height: 600px">
-    <img class="photo-band__media" src={stockSrc(stock.workshopLifts, 1600)} srcset={stockSrcset(stock.workshopLifts)} sizes="100vw" alt="" loading="lazy" />
+    <StockPicture name="lifts" class="photo-band__media" />
     <div class="photo-band__shade"></div>
-    <StockCredit name="workshopLifts" class="hero__note" style="top: 20px; bottom: auto" />
+    <StockCredit class="hero__note" style="top: 20px; bottom: auto" />
     <div class="wrap stack" style="gap: 32px">
       <div class="stack" style="gap: 12px; max-width: 620px">
         <span class="label muted">The workshop</span>
